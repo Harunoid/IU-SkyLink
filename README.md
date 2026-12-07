@@ -26,7 +26,7 @@ Built for Design Practice (W200) at IU Bloomington, Fall 2026.
 
 | Line | Stations | Length |
 | --- | --- | --- |
-| Crimson Line (north–south) | Memorial Stadium · Wells Library · Indiana Memorial Union · Ballantine Hall · School of Optometry | 2.68 km |
+| Crimson Line (north–south) | Memorial Stadium · Wells Library · Indiana Memorial Union · Ballantine Hall · School of Optometry | 2.71 km |
 | Limestone Line (east–west) | Von Lee Building · Indiana Memorial Union · Hamilton Lugar School · Eigenmann Hall · Forest Quadrangle | 2.46 km |
 | 10th Street Relief Spur | Luddy Hall · Wells Library · Eigenmann Hall | 1.29 km |
 
@@ -157,7 +157,7 @@ Spans are straight because a monocable can only change direction inside a statio
 
 ### Coordinate provenance
 
-Seven stations are placed from published coordinates: Memorial Stadium, Indiana Memorial Union, and, from City of Bloomington master address records, Eigenmann Hall, the Global and International Studies Building, the Von Lee Building, Forest Quadrangle and Luddy Hall. Wells Library, Ballantine Hall and the School of Optometry are positioned from the campus map and marked as such in `coordinate_source`; confirm them against a survey or GIS layer before using the distances for engineering.
+Eight stations are placed from published coordinates: Memorial Stadium, Indiana Memorial Union, and, from City of Bloomington master address records, Eigenmann Hall, the Global and International Studies Building, the Von Lee Building, Forest Quadrangle and Luddy Hall. The School of Optometry sits on the centroid of its OpenStreetMap footprint, which agrees with its master address record. Wells Library and Ballantine Hall are positioned from the campus map and marked as such in `coordinate_source`; confirm them against a survey or GIS layer before using the distances for engineering.
 
 ### Open data
 
@@ -242,7 +242,7 @@ The **Network energy** panel compares a year of drive energy with what the netwo
 | Rooftop solar | 1,139 kWh per installed kWp a year in Bloomington; 0.2 kWp per m² of panel; 150 kWp per roof by default |
 | Regenerative braking | Platform height differences on the map, 80 kg riders, 60% recovered. Cabins going down pull cabins going up on a loop, so only a 30% surplus of downhill riders is braked into the batteries |
 
-With the default 150 kWp on each of the ten host roofs, solar and braking cover about **49%** of the yearly drive energy (1,709 + 31 of 3,530 MWh), and the network breaks even at about 310 kWp per roof. The slider lets a visitor try other sizes. On grid power alone, cable cars are estimated at about 44 g CO₂ per passenger-kilometre against 75 g for buses and 144 g for cars (Monheim et al. 2010, cited by Kremer 2015). These are planning estimates, not a drive-system model.
+With the default 150 kWp on each of the ten host roofs, solar and braking cover about **49%** of the yearly drive energy (1,709 + 31 of 3,542 MWh), and the network breaks even at about 310 kWp per roof. The slider lets a visitor try other sizes. On grid power alone, cable cars are estimated at about 44 g CO₂ per passenger-kilometre against 75 g for buses and 144 g for cars (Monheim et al. 2010, cited by Kremer 2015). These are planning estimates, not a drive-system model.
 
 ## Layout sandbox and clearance corridor
 

@@ -104,7 +104,7 @@
     {
       "type": "Feature",
       "id": "optometry",
-      "geometry": { "type": "Point", "coordinates": [-86.5243, 39.1636] },
+      "geometry": { "type": "Point", "coordinates": [-86.52329, 39.162866] },
       "properties": {
         "feature_type": "station",
         "name": "School of Optometry",
@@ -117,11 +117,11 @@
         "elevators": 2,
         "level_boarding": true,
         "fare_media": ["CrimsonCard", "contactless tap-to-pay"],
-        "ground_elevation_m": 248.1,
+        "ground_elevation_m": 247.7,
         "ground_elevation_source": "USGS 3DEP Elevation Point Query Service",
         "platform_height_m": 24,
         "platform_height_source": "Design estimate of roof height above grade",
-        "coordinate_source": "Estimated from campus map; pending survey check"
+        "coordinate_source": "OpenStreetMap footprint centroid (way/105429970), matches City of Bloomington master address record"
       }
     },
     {
@@ -249,7 +249,7 @@
           [-86.51665, 39.17115],
           [-86.52361, 39.16778],
           [-86.5213, 39.16625],
-          [-86.5243, 39.1636]
+          [-86.52329, 39.162866]
         ]
       },
       "properties": {

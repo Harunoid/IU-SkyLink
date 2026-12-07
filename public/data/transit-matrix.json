@@ -43,14 +43,14 @@
       "totalSeconds": 1065
     },
     "stadium|optometry": {
-      "meters": 2690,
+      "meters": 2813,
       "intermediateStops": 6,
       "waitSeconds": 300,
       "accessSeconds": 240,
-      "runSeconds": 384,
+      "runSeconds": 402,
       "dwellSeconds": 150,
-      "delaySeconds": 77,
-      "totalSeconds": 1151
+      "delaySeconds": 80,
+      "totalSeconds": 1172
     },
     "stadium|vonlee": {
       "meters": 2198,
@@ -133,14 +133,14 @@
       "totalSeconds": 727
     },
     "wells|optometry": {
-      "meters": 1496,
+      "meters": 1520,
       "intermediateStops": 3,
       "waitSeconds": 300,
       "accessSeconds": 240,
-      "runSeconds": 214,
+      "runSeconds": 217,
       "dwellSeconds": 75,
       "delaySeconds": 43,
-      "totalSeconds": 872
+      "totalSeconds": 875
     },
     "wells|vonlee": {
       "meters": 1483,
@@ -223,14 +223,14 @@
       "totalSeconds": 602
     },
     "imu|optometry": {
-      "meters": 657,
+      "meters": 767,
       "intermediateStops": 1,
       "waitSeconds": 300,
       "accessSeconds": 240,
-      "runSeconds": 94,
+      "runSeconds": 110,
       "dwellSeconds": 25,
-      "delaySeconds": 19,
-      "totalSeconds": 678
+      "delaySeconds": 22,
+      "totalSeconds": 697
     },
     "imu|vonlee": {
       "meters": 502,
@@ -313,14 +313,14 @@
       "totalSeconds": 602
     },
     "ballantine|optometry": {
-      "meters": 550,
+      "meters": 580,
       "intermediateStops": 0,
       "waitSeconds": 300,
       "accessSeconds": 240,
-      "runSeconds": 79,
+      "runSeconds": 83,
       "dwellSeconds": 0,
-      "delaySeconds": 16,
-      "totalSeconds": 635
+      "delaySeconds": 17,
+      "totalSeconds": 640
     },
     "ballantine|vonlee": {
       "meters": 763,
@@ -373,94 +373,94 @@
       "totalSeconds": 768
     },
     "optometry|stadium": {
-      "meters": 2690,
+      "meters": 2813,
       "intermediateStops": 6,
       "waitSeconds": 300,
       "accessSeconds": 240,
-      "runSeconds": 384,
+      "runSeconds": 402,
       "dwellSeconds": 150,
-      "delaySeconds": 77,
-      "totalSeconds": 1151
+      "delaySeconds": 80,
+      "totalSeconds": 1172
     },
     "optometry|wells": {
-      "meters": 1496,
+      "meters": 1520,
       "intermediateStops": 3,
       "waitSeconds": 300,
       "accessSeconds": 240,
-      "runSeconds": 214,
+      "runSeconds": 217,
       "dwellSeconds": 75,
       "delaySeconds": 43,
-      "totalSeconds": 872
+      "totalSeconds": 875
     },
     "optometry|imu": {
-      "meters": 657,
+      "meters": 767,
       "intermediateStops": 1,
       "waitSeconds": 300,
       "accessSeconds": 240,
-      "runSeconds": 94,
+      "runSeconds": 110,
       "dwellSeconds": 25,
-      "delaySeconds": 19,
-      "totalSeconds": 678
+      "delaySeconds": 22,
+      "totalSeconds": 697
     },
     "optometry|ballantine": {
-      "meters": 550,
+      "meters": 580,
       "intermediateStops": 0,
       "waitSeconds": 300,
       "accessSeconds": 240,
-      "runSeconds": 79,
+      "runSeconds": 83,
       "dwellSeconds": 0,
-      "delaySeconds": 16,
-      "totalSeconds": 635
+      "delaySeconds": 17,
+      "totalSeconds": 640
     },
     "optometry|vonlee": {
-      "meters": 637,
+      "meters": 803,
       "intermediateStops": 1,
       "waitSeconds": 300,
       "accessSeconds": 240,
-      "runSeconds": 91,
+      "runSeconds": 115,
       "dwellSeconds": 25,
-      "delaySeconds": 18,
-      "totalSeconds": 674
+      "delaySeconds": 23,
+      "totalSeconds": 703
     },
     "optometry|gisb": {
-      "meters": 1311,
+      "meters": 1331,
       "intermediateStops": 2,
       "waitSeconds": 300,
       "accessSeconds": 240,
-      "runSeconds": 187,
+      "runSeconds": 190,
       "dwellSeconds": 50,
-      "delaySeconds": 37,
-      "totalSeconds": 814
+      "delaySeconds": 38,
+      "totalSeconds": 818
     },
     "optometry|eigenmann": {
-      "meters": 2221,
-      "intermediateStops": 5,
+      "meters": 2180,
+      "intermediateStops": 4,
       "waitSeconds": 300,
       "accessSeconds": 240,
-      "runSeconds": 317,
-      "dwellSeconds": 125,
-      "delaySeconds": 63,
-      "totalSeconds": 1045
+      "runSeconds": 311,
+      "dwellSeconds": 100,
+      "delaySeconds": 62,
+      "totalSeconds": 1013
     },
     "optometry|forest": {
-      "meters": 1454,
-      "intermediateStops": 3,
+      "meters": 1356,
+      "intermediateStops": 2,
       "waitSeconds": 300,
       "accessSeconds": 240,
-      "runSeconds": 208,
-      "dwellSeconds": 75,
-      "delaySeconds": 42,
-      "totalSeconds": 865
+      "runSeconds": 194,
+      "dwellSeconds": 50,
+      "delaySeconds": 39,
+      "totalSeconds": 823
     },
     "optometry|luddy": {
-      "meters": 1431,
+      "meters": 1539,
       "intermediateStops": 3,
       "waitSeconds": 300,
       "accessSeconds": 240,
-      "runSeconds": 204,
+      "runSeconds": 220,
       "dwellSeconds": 75,
-      "delaySeconds": 41,
-      "totalSeconds": 860
+      "delaySeconds": 44,
+      "totalSeconds": 879
     },
     "vonlee|stadium": {
       "meters": 2198,
@@ -503,14 +503,14 @@
       "totalSeconds": 696
     },
     "vonlee|optometry": {
-      "meters": 637,
+      "meters": 803,
       "intermediateStops": 1,
       "waitSeconds": 300,
       "accessSeconds": 240,
-      "runSeconds": 91,
+      "runSeconds": 115,
       "dwellSeconds": 25,
-      "delaySeconds": 18,
-      "totalSeconds": 674
+      "delaySeconds": 23,
+      "totalSeconds": 703
     },
     "vonlee|gisb": {
       "meters": 1335,
@@ -593,14 +593,14 @@
       "totalSeconds": 696
     },
     "gisb|optometry": {
-      "meters": 1311,
+      "meters": 1331,
       "intermediateStops": 2,
       "waitSeconds": 300,
       "accessSeconds": 240,
-      "runSeconds": 187,
+      "runSeconds": 190,
       "dwellSeconds": 50,
-      "delaySeconds": 37,
-      "totalSeconds": 814
+      "delaySeconds": 38,
+      "totalSeconds": 818
     },
     "gisb|vonlee": {
       "meters": 1335,
@@ -683,14 +683,14 @@
       "totalSeconds": 908
     },
     "eigenmann|optometry": {
-      "meters": 2221,
-      "intermediateStops": 5,
+      "meters": 2180,
+      "intermediateStops": 4,
       "waitSeconds": 300,
       "accessSeconds": 240,
-      "runSeconds": 317,
-      "dwellSeconds": 125,
-      "delaySeconds": 63,
-      "totalSeconds": 1045
+      "runSeconds": 311,
+      "dwellSeconds": 100,
+      "delaySeconds": 62,
+      "totalSeconds": 1013
     },
     "eigenmann|vonlee": {
       "meters": 2392,
@@ -773,14 +773,14 @@
       "totalSeconds": 778
     },
     "forest|optometry": {
-      "meters": 1454,
-      "intermediateStops": 3,
+      "meters": 1356,
+      "intermediateStops": 2,
       "waitSeconds": 300,
       "accessSeconds": 240,
-      "runSeconds": 208,
-      "dwellSeconds": 75,
-      "delaySeconds": 42,
-      "totalSeconds": 865
+      "runSeconds": 194,
+      "dwellSeconds": 50,
+      "delaySeconds": 39,
+      "totalSeconds": 823
     },
     "forest|vonlee": {
       "meters": 1857,
@@ -863,14 +863,14 @@
       "totalSeconds": 768
     },
     "luddy|optometry": {
-      "meters": 1431,
+      "meters": 1539,
       "intermediateStops": 3,
       "waitSeconds": 300,
       "accessSeconds": 240,
-      "runSeconds": 204,
+      "runSeconds": 220,
       "dwellSeconds": 75,
-      "delaySeconds": 41,
-      "totalSeconds": 860
+      "delaySeconds": 44,
+      "totalSeconds": 879
     },
     "luddy|vonlee": {
       "meters": 1068,
