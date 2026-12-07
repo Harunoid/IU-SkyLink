@@ -193,7 +193,9 @@ svg {
   font: 400 var(--text-xs) var(--font-sans);
 }
 
-/* Layout: full-bleed map with a floating panel column
+/* Layout: full-bleed map with floating panel columns
+   The dock is one scrolling column on the left. On wide screens it dissolves
+   and its two groups float on either side of the map instead.
    -------------------------------------------------------------------------- */
 .hud {
   position: relative;
@@ -212,7 +214,7 @@ svg {
   background: var(--slate-900);
 }
 
-.hud__panels {
+.hud__dock {
   position: absolute;
   inset-block: var(--space-4);
   inset-inline-start: var(--space-4);
@@ -229,8 +231,44 @@ svg {
   pointer-events: none;
 }
 
-.hud__panels > * {
+.hud__panels,
+.hud__insights {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  pointer-events: none;
+}
+
+.hud__panels > *,
+.hud__insights > * {
   pointer-events: auto;
+}
+
+@media (min-width: 88rem) {
+  .hud__dock {
+    display: contents;
+  }
+
+  .hud__panels,
+  .hud__insights {
+    position: absolute;
+    inset-block: var(--space-4);
+    z-index: 1000;
+    max-block-size: calc(100% - 2 * var(--space-4));
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--slate-700) transparent;
+  }
+
+  .hud__panels {
+    inset-inline-start: var(--space-4);
+    inline-size: var(--panel-width);
+  }
+
+  .hud__insights {
+    inset-inline-end: var(--space-4);
+    inline-size: var(--insights-width);
+  }
 }
 
 /* Panels
@@ -720,6 +758,262 @@ svg {
 
 .assumptions p {
   margin-block-start: var(--space-2);
+}
+
+/* Dashboard: class-change service and network energy
+   -------------------------------------------------------------------------- */
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.panel__note {
+  margin-block-start: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-3);
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: rgb(238 237 235 / 0.04);
+}
+
+.segmented__option {
+  position: relative;
+}
+
+.segmented__option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.segmented__option span {
+  display: block;
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: center;
+  transition: background var(--transition-fast);
+}
+
+.segmented__option small {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: 400;
+}
+
+.segmented__option:hover span {
+  background: rgb(238 237 235 / 0.08);
+}
+
+.segmented__option input:checked + span {
+  background: var(--iu-crimson);
+}
+
+.segmented__option input:checked + span small {
+  color: var(--iu-cream);
+}
+
+.segmented__option input:focus-visible + span {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.stat-grid__item {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.stat-grid dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.stat-grid__value {
+  font: 600 var(--text-xl) / 1.15 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-grid__detail {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: 1.35;
+}
+
+.service-table {
+  inline-size: 100%;
+  margin-block-start: var(--space-4);
+  border-collapse: collapse;
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.service-table th,
+.service-table td {
+  padding: 0.35rem 0;
+  border-block-end: 1px solid var(--color-border);
+  text-align: end;
+  font-weight: 400;
+}
+
+.service-table thead th {
+  color: var(--color-text-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.service-table th:first-child {
+  padding-inline-start: 0.75rem;
+  text-align: start;
+}
+
+.service-table tbody th {
+  position: relative;
+  font-weight: 600;
+}
+
+/* Line colour as a short rule before the name. */
+.service-table tbody th::before {
+  position: absolute;
+  inset-block: 0.5rem;
+  inset-inline-start: 0;
+  inline-size: 3px;
+  border-radius: 2px;
+  background: var(--iu-cream);
+  content: "";
+}
+
+.service-table__row--crimson th::before {
+  background: var(--iu-crimson-bright);
+}
+
+.service-table__row--limestone-spur th::before {
+  background: repeating-linear-gradient(var(--iu-cream) 0 3px, transparent 3px 6px);
+}
+
+.service-table__cabins {
+  position: relative;
+  inline-size: 30%;
+  font-weight: 600;
+}
+
+.service-table__cabins span:last-child {
+  position: relative;
+}
+
+.service-table__bar {
+  position: absolute;
+  inset-block: 0.3rem;
+  inset-inline-end: 0;
+  max-inline-size: 100%;
+  border-radius: 2px;
+  background: rgb(194 31 31 / 0.35);
+}
+
+.energy__headline {
+  margin-block-end: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.energy__share {
+  display: block;
+  color: var(--color-positive);
+  font: 700 2.5rem / 1 var(--font-mono);
+}
+
+.energy-bar {
+  display: flex;
+  block-size: 0.75rem;
+  margin-block-end: var(--space-4);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--slate-800);
+}
+
+.energy-bar__part {
+  flex: 0 0 0;
+  min-inline-size: 0;
+  transition: flex-grow 240ms ease;
+}
+
+.energy-bar__part--solar,
+.stat-grid--energy [data-key="solar"] dt::before {
+  background: var(--color-warning);
+}
+
+.energy-bar__part--regen,
+.stat-grid--energy [data-key="regen"] dt::before {
+  background: var(--color-positive);
+}
+
+.energy-bar__part--grid,
+.stat-grid--energy [data-key="grid"] dt::before {
+  background: var(--slate-500);
+}
+
+.stat-grid--energy [data-key="demand"] dt::before {
+  box-shadow: inset 0 0 0 1px var(--slate-300);
+}
+
+.stat-grid--energy dt::before {
+  display: inline-block;
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  margin-inline-end: 0.35rem;
+  border-radius: 2px;
+  content: "";
+}
+
+.stat-grid--energy .stat-grid__value {
+  font-size: var(--text-lg);
+}
+
+.slider {
+  display: grid;
+  gap: var(--space-1);
+  margin-block-start: var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.slider__label {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.slider output {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.slider input {
+  inline-size: 100%;
+  accent-color: var(--color-warning);
 }
 
 /* Map overlays (MapLibre)
@@ -1346,6 +1640,18 @@ svg {
 
 /* Responsive: stack the map above the panels on narrow screens
    -------------------------------------------------------------------------- */
+@media (min-width: 88rem) {
+  /* Map tools and controls move in from the right edge, clear of the dashboard. */
+  .map-tools,
+  .sandbox-note {
+    inset-inline-end: calc(var(--insights-width) + 2 * var(--space-4));
+  }
+
+  .hud__map .maplibregl-ctrl-bottom-right {
+    inset-inline-end: calc(var(--insights-width) + var(--space-4));
+  }
+}
+
 @media (max-width: 52rem) {
   html,
   body {
@@ -1370,7 +1676,7 @@ svg {
     min-block-size: 20rem;
   }
 
-  .hud__panels {
+  .hud__dock {
     position: static;
     inline-size: auto;
     max-inline-size: none;
