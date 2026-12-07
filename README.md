@@ -26,7 +26,7 @@ Built for Design Practice (W200) at IU Bloomington, Fall 2026.
 
 | Line | Stations | Length |
 | --- | --- | --- |
-| Crimson Line (north–south) | Memorial Stadium · Wells Library · Indiana Memorial Union · Ballantine Hall · School of Optometry | 2.68 km |
+| Crimson Line (north–south) | Memorial Stadium · Wells Library · Indiana Memorial Union · Ballantine Hall · School of Optometry | 2.71 km |
 | Limestone Line (east–west) | Von Lee Building · Indiana Memorial Union · Hamilton Lugar School · Eigenmann Hall · Forest Quadrangle | 2.46 km |
 | 10th Street Relief Spur | Luddy Hall · Wells Library · Eigenmann Hall | 1.29 km |
 
@@ -157,17 +157,17 @@ Spans are straight because a monocable can only change direction inside a statio
 
 ### Coordinate provenance
 
-Seven stations are placed from published coordinates: Memorial Stadium, Indiana Memorial Union, and, from City of Bloomington master address records, Eigenmann Hall, the Global and International Studies Building, the Von Lee Building, Forest Quadrangle and Luddy Hall. Wells Library, Ballantine Hall and the School of Optometry are positioned from the campus map and marked as such in `coordinate_source`; confirm them against a survey or GIS layer before using the distances for engineering.
+Eight stations are placed from published coordinates: Memorial Stadium, Indiana Memorial Union, and, from City of Bloomington master address records, Eigenmann Hall, the Global and International Studies Building, the Von Lee Building, Forest Quadrangle and Luddy Hall. The School of Optometry sits on the centroid of its OpenStreetMap footprint, which agrees with its master address record. Wells Library and Ballantine Hall are positioned from the campus map and marked as such in `coordinate_source`; confirm them against a survey or GIS layer before using the distances for engineering.
 
 ### Open data
 
 | Data | Source | How it gets here |
 | --- | --- | --- |
 | Ground elevation | [USGS 3DEP Elevation Point Query Service](https://apps.nationalmap.gov/epqs/) | Stored per station in the GeoJSON |
-| Host building footprints | [OpenStreetMap](https://www.openstreetmap.org/copyright) via the Overpass API | `public/data/campus-buildings.geojson` if present, otherwise requested live by the browser and cached for the session |
+| Host building footprints | [OpenStreetMap](https://www.openstreetmap.org/copyright) via the Overpass API | `public/data/campus-buildings.geojson`, a committed snapshot; requested live by the browser only if that file is missing |
 | Wind speed and gusts | [Open-Meteo](https://open-meteo.com/) | Requested live every 10 minutes |
 
-`npm run fetch:data` refreshes the first two. It writes the footprint snapshot, moves the three estimated stations onto the centroid of their real footprint, re-reads ground elevation at every station, and replaces a platform height with OpenStreetMap's `height` or `building:levels` tag where one is mapped. Run it once and commit the result so the site no longer depends on a live Overpass request.
+Each station is highlighted with the building its pin stands on, so moving a pin onto another roof moves the highlight with it. `npm run fetch:data` refreshes the first two. It rewrites the footprint snapshot, moves the estimated stations onto the centroid of their real footprint, re-reads ground elevation at every station, and replaces a platform height with OpenStreetMap's `height` or `building:levels` tag where one is mapped. Commit the result so the site never depends on a live Overpass request.
 
 Platform heights are currently **design estimates** of each roof's height above grade. The energy shown under the elevation profile is the potential energy of a full peak hour of 80 kg riders across the platform height difference, with 60% recovered on a descent and an 85% efficient drive on a climb. It is an order-of-magnitude figure, not a drive-system model.
 
@@ -242,7 +242,7 @@ The **Network energy** panel compares a year of drive energy with what the netwo
 | Rooftop solar | 1,139 kWh per installed kWp a year in Bloomington; 0.2 kWp per m² of panel; 150 kWp per roof by default |
 | Regenerative braking | Platform height differences on the map, 80 kg riders, 60% recovered. Cabins going down pull cabins going up on a loop, so only a 30% surplus of downhill riders is braked into the batteries |
 
-With the default 150 kWp on each of the ten host roofs, solar and braking cover about **49%** of the yearly drive energy (1,709 + 31 of 3,530 MWh), and the network breaks even at about 310 kWp per roof. The slider lets a visitor try other sizes. On grid power alone, cable cars are estimated at about 44 g CO₂ per passenger-kilometre against 75 g for buses and 144 g for cars (Monheim et al. 2010, cited by Kremer 2015). These are planning estimates, not a drive-system model.
+With the default 150 kWp on each of the ten host roofs, solar and braking cover about **49%** of the yearly drive energy (1,709 + 31 of 3,542 MWh), and the network breaks even at about 310 kWp per roof. The slider lets a visitor try other sizes. On grid power alone, cable cars are estimated at about 44 g CO₂ per passenger-kilometre against 75 g for buses and 144 g for cars (Monheim et al. 2010, cited by Kremer 2015). These are planning estimates, not a drive-system model.
 
 ## Layout sandbox and clearance corridor
 

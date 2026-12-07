@@ -60,12 +60,12 @@ async function fetchJson(url, options = {}, attempts = 3) {
   throw lastError;
 }
 
-async function fetchHostBuildings() {
+async function fetchHostBuildings(stations) {
   let lastError;
   for (const endpoint of OVERPASS_ENDPOINTS) {
     try {
       console.log(`Querying ${new URL(endpoint).host} for host buildings…`);
-      const result = await fetchJson(...overpassRequest(endpoint));
+      const result = await fetchJson(...overpassRequest(endpoint, stations));
       return describeBuildings(result.elements);
     } catch (error) {
       lastError = error;
@@ -99,7 +99,14 @@ async function fetchGroundElevation([lng, lat]) {
 /** Building height from OSM tags, where mappers have recorded one. */
 function taggedHeight(tags) {
   const height = Number.parseFloat(tags.height);
-  if (Number.isFinite(height)) return { meters: round(height, 1), source: 'OSM height tag' };
+  if (Number.isFinite(height)) {
+    // Mappers sometimes record feet, as in Eigenmann Hall's height=147'.
+    const inFeet = /'|ft/.test(tags.height);
+    return {
+      meters: round(inFeet ? height * 0.3048 : height, 1),
+      source: inFeet ? `OSM height tag (${tags.height})` : 'OSM height tag',
+    };
+  }
   const levels = Number.parseFloat(tags['building:levels']);
   if (Number.isFinite(levels)) {
     return { meters: round(levels * 4, 1), source: `OSM building:levels (${levels} × 4.0 m)` };
@@ -111,7 +118,9 @@ const network = JSON.parse(await readFile(NETWORK_FILE, 'utf8'));
 const stations = network.features.filter((f) => f.properties.feature_type === 'station');
 const alignments = network.features.filter((f) => f.properties.feature_type === 'alignment');
 
-const buildings = await fetchHostBuildings();
+const buildings = await fetchHostBuildings(
+  stations.map((station) => ({ coordinates: station.geometry.coordinates })),
+);
 console.log(`Received ${buildings.length} candidate outlines.`);
 
 const footprints = [];
@@ -123,8 +132,9 @@ for (const station of stations) {
     { id: station.id, coordinates: station.geometry.coordinates },
     buildings,
   );
-  for (const { building, meters } of candidates) {
-    console.log(`  candidate "${building.name}" (${building.osmId}), ${Math.round(meters)} m away`);
+  for (const { building, meters, underPin } of candidates) {
+    const where = underPin ? 'under the pin' : `${Math.round(meters)} m away`;
+    console.log(`  candidate "${building.name || 'unnamed'}" (${building.osmId}), ${where}`);
   }
 
   const host = candidates[0]?.isMatch ? candidates[0].building : null;
