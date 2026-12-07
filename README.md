@@ -164,10 +164,10 @@ Eight stations are placed from published coordinates: Memorial Stadium, Indiana 
 | Data | Source | How it gets here |
 | --- | --- | --- |
 | Ground elevation | [USGS 3DEP Elevation Point Query Service](https://apps.nationalmap.gov/epqs/) | Stored per station in the GeoJSON |
-| Host building footprints | [OpenStreetMap](https://www.openstreetmap.org/copyright) via the Overpass API | `public/data/campus-buildings.geojson` if present, otherwise requested live by the browser and cached for the session |
+| Host building footprints | [OpenStreetMap](https://www.openstreetmap.org/copyright) via the Overpass API | `public/data/campus-buildings.geojson`, a committed snapshot; requested live by the browser only if that file is missing |
 | Wind speed and gusts | [Open-Meteo](https://open-meteo.com/) | Requested live every 10 minutes |
 
-`npm run fetch:data` refreshes the first two. It writes the footprint snapshot, moves the three estimated stations onto the centroid of their real footprint, re-reads ground elevation at every station, and replaces a platform height with OpenStreetMap's `height` or `building:levels` tag where one is mapped. Run it once and commit the result so the site no longer depends on a live Overpass request.
+Each station is highlighted with the building its pin stands on, so moving a pin onto another roof moves the highlight with it. `npm run fetch:data` refreshes the first two. It rewrites the footprint snapshot, moves the estimated stations onto the centroid of their real footprint, re-reads ground elevation at every station, and replaces a platform height with OpenStreetMap's `height` or `building:levels` tag where one is mapped. Commit the result so the site never depends on a live Overpass request.
 
 Platform heights are currently **design estimates** of each roof's height above grade. The energy shown under the elevation profile is the potential energy of a full peak hour of 80 kg riders across the platform height difference, with 60% recovered on a descent and an 85% efficient drive on a climb. It is an order-of-magnitude figure, not a drive-system model.
 
