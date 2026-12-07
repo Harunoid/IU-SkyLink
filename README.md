@@ -18,6 +18,8 @@ The site has seven parts:
 
 The map also outlines each host building from OpenStreetMap and can show a 15 m clearance corridor around every cable, the trip panel draws an elevation profile with a regenerative-braking estimate, the header shows a live wind-based operating status, and **About the project** tells the story of the concept in a few paragraphs (link straight to it with `#about`).
 
+<img src="docs/images/about.jpg" alt="The About dialog: the problem, the idea, the energy approach and how the network changed through testing and critique" width="640">
+
 Built for Design Practice (W200) at IU Bloomington, Fall 2026.
 
 ## The network (v3)
