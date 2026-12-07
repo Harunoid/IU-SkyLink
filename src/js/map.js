@@ -193,7 +193,7 @@ export function createTransitMap(
       .setLngLat(station.coordinates)
       .setPopup(popup)
       .addTo(map);
-    marker.getElement().setAttribute('aria-label', `${station.name} station`);
+    marker.getElement().setAttribute('aria-label', stationAccessibleName(station));
     // Bring the station into the open map between the panel columns, low
     // enough that its card has room above it.
     popup.on('open', () => {
@@ -361,6 +361,20 @@ export function createTransitMap(
   };
 }
 
+/**
+ * The marker's spoken name starts with its visible label, so voice control
+ * users can say what they see ("IMU Hub"), and adds the full name if the
+ * label is a shortening of it.
+ */
+function stationAccessibleName(station) {
+  const words = (text) => text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const nameWords = new Set(words(station.name));
+  const label = station.short_name ?? station.name;
+  return words(label).every((word) => nameWords.has(word))
+    ? `${station.name} station`
+    : `${label} station, ${station.name}`;
+}
+
 function stationPin(station) {
   const pin = document.createElement('div');
   pin.className = 'station-pin';
@@ -382,7 +396,8 @@ function stationPopup(station, network, onStationAction) {
   const root = document.createElement('article');
   root.className = 'station-card';
 
-  const heading = document.createElement('h3');
+  // h2: the card sits in the map region, straight after the page's h1.
+  const heading = document.createElement('h2');
   heading.textContent = station.name;
   const role = document.createElement('p');
   role.className = 'station-card__role';

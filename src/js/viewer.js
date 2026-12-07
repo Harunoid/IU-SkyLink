@@ -173,7 +173,8 @@ export function createCabinViewer(dialog) {
     button.dataset.position = hotspot.position;
     button.dataset.normal = hotspot.normal;
     button.dataset.visibilityAttribute = 'visible';
-    button.setAttribute('aria-label', hotspot.label);
+    // Starts with the number shown on the button, so it can be named by voice.
+    button.setAttribute('aria-label', `${number}. ${hotspot.label}`);
     button.textContent = String(number);
     button.addEventListener('click', () => selectHotspot(hotspot, button));
     return button;
