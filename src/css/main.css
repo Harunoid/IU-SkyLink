@@ -1762,9 +1762,10 @@ svg {
     padding-inline: var(--space-4);
   }
 
-  /* Keep the About button on the brand's row. */
+  /* The brand and the About button share the first row; the wind status
+     and the figures wrap onto rows of their own. */
   .brand {
-    flex: 1 1 0;
+    flex: 1 1 calc(100% - 7rem);
     min-inline-size: 0;
   }
 
@@ -1794,10 +1795,10 @@ svg {
     overflow: visible;
   }
 
+  /* The mouse hint means nothing on a phone and collides with the
+     map attribution there. */
   .map-note {
-    inset-inline-start: var(--space-2);
-    max-inline-size: calc(100% - 9rem);
-    border-radius: var(--radius-sm);
+    display: none;
   }
 
   .map-tools {
