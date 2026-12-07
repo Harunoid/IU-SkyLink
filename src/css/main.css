@@ -960,9 +960,8 @@ svg {
 }
 
 .energy-bar__part {
-  flex: 0 0 0;
-  min-inline-size: 0;
-  transition: flex-grow 240ms ease;
+  flex: none;
+  transition: inline-size 240ms ease;
 }
 
 .energy-bar__part--solar,

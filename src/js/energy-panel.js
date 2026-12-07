@@ -41,7 +41,7 @@ export function createEnergyPanel(root, network) {
     );
 
     for (const part of bar.querySelectorAll('[data-part]')) {
-      part.style.flexGrow = String(shares[part.dataset.part]);
+      part.style.inlineSize = `${(shares[part.dataset.part] * 100).toFixed(2)}%`;
     }
     bar.setAttribute(
       'aria-label',
