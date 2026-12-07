@@ -1100,6 +1100,35 @@ svg {
   translate: -50% 0;
 }
 
+/* On a phone the whole network shares a few hundred pixels, so labels sit
+   closer to their pins and take a size smaller. Matches the compact map
+   test in map.js. */
+@media (max-width: 40rem), (max-height: 30rem) {
+  .station-label {
+    inset-inline-start: 18px;
+    padding: 0 0.3rem;
+    font-size: 0.6875rem;
+  }
+
+  .station-label--left {
+    inset-inline-start: auto;
+    inset-inline-end: 18px;
+  }
+
+  .station-label--below,
+  .station-label--above {
+    inset-inline-start: 50%;
+  }
+
+  .station-label--below {
+    inset-block-start: 18px;
+  }
+
+  .station-label--above {
+    inset-block-end: 18px;
+  }
+}
+
 .station-popup .maplibregl-popup-content {
   padding: var(--space-4);
   border: 1px solid var(--color-border);
@@ -1752,7 +1781,8 @@ svg {
   }
 }
 
-@media (max-width: 52rem) {
+/* Phones, and any screen too short for side panels (a phone held sideways). */
+@media (max-width: 52rem), (max-height: 30rem) {
   html,
   body {
     height: auto;

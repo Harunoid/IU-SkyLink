@@ -23,6 +23,13 @@ const LABEL_SIDE = { gisb: 'below', imu: 'above', vonlee: 'left', ballantine: 'l
 /** Room for station labels beside the outermost pins, in px. */
 const LABEL_ALLOWANCE = { left: 72, right: 96 };
 const COMPACT_MAP_WIDTH_PX = 640;
+const COMPACT_MAP_HEIGHT_PX = 400;
+/**
+ * Phones trade some label room for a larger network. The right-hand labels
+ * can overlap the edge a little, but Von Lee, the west terminal, is labelled
+ * on its left, so that side keeps its full allowance.
+ */
+const COMPACT_LABEL_SCALE = { left: 1, right: 0.5 };
 
 const CABIN_COLOR = { crimson: '#ff8a8a' };
 const HOST_BUILDING_COLOR = '#cfc8b8';
@@ -219,12 +226,12 @@ export function createTransitMap(
       (box, coordinate) => box.extend(coordinate),
       new maplibregl.LngLatBounds(coordinates[0], coordinates[0]),
     );
-    // Phones get tighter margins: the labels can overlap the edge a little.
-    const isCompact = container.clientWidth < COMPACT_MAP_WIDTH_PX;
+    const isCompact =
+      container.clientWidth < COMPACT_MAP_WIDTH_PX || container.clientHeight < COMPACT_MAP_HEIGHT_PX;
     const edge = isCompact ? Math.min(margin, 16) : margin;
-    const scale = isCompact ? 0.5 : 1;
-    const left = getLeftInset() + edge + LABEL_ALLOWANCE.left * scale;
-    const right = getRightInset() + edge + LABEL_ALLOWANCE.right * scale;
+    const scale = isCompact ? COMPACT_LABEL_SCALE : { left: 1, right: 1 };
+    const left = getLeftInset() + edge + LABEL_ALLOWANCE.left * scale.left;
+    const right = getRightInset() + edge + LABEL_ALLOWANCE.right * scale.right;
     // Insets wider than the map would make fitBounds give up altogether.
     const spare = container.clientWidth - left - right;
     map.fitBounds(bounds, {
