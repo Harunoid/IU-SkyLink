@@ -18,10 +18,11 @@ const SIMULATION_SPEEDUP = 8;
 const SIMULATION_FRAME_MS = 1000 / 30;
 
 /** Stations whose label would collide with a neighbour's on the default side. */
-const LABEL_SIDE = { gisb: 'below', imu: 'above', vonlee: 'left' };
+const LABEL_SIDE = { gisb: 'below', imu: 'above', vonlee: 'left', ballantine: 'left' };
 
 /** Room for station labels beside the outermost pins, in px. */
 const LABEL_ALLOWANCE = { left: 72, right: 96 };
+const COMPACT_MAP_WIDTH_PX = 640;
 
 const CABIN_COLOR = { crimson: '#ff8a8a' };
 const HOST_BUILDING_COLOR = '#cfc8b8';
@@ -193,6 +194,13 @@ export function createTransitMap(
       .setPopup(popup)
       .addTo(map);
     marker.getElement().setAttribute('aria-label', `${station.name} station`);
+    // Bring the station into the open map between the panel columns, low
+    // enough that its card has room above it.
+    popup.on('open', () => {
+      const offsetX = (getLeftInset() - getRightInset()) / 2;
+      const offsetY = Math.min(120, container.clientHeight * 0.2);
+      map.easeTo({ center: station.coordinates, offset: [offsetX, offsetY], duration: 600 });
+    });
     marker.on('drag', () => onStationMove?.(station.id, marker.getLngLat().toArray()));
     stationMarkers.set(station.id, marker);
   }
@@ -211,12 +219,16 @@ export function createTransitMap(
       (box, coordinate) => box.extend(coordinate),
       new maplibregl.LngLatBounds(coordinates[0], coordinates[0]),
     );
-    const left = getLeftInset() + margin + LABEL_ALLOWANCE.left;
-    const right = getRightInset() + margin + LABEL_ALLOWANCE.right;
-    // On a narrow map, insets wider than the map would make fitBounds give up.
+    // Phones get tighter margins: the labels can overlap the edge a little.
+    const isCompact = container.clientWidth < COMPACT_MAP_WIDTH_PX;
+    const edge = isCompact ? Math.min(margin, 16) : margin;
+    const scale = isCompact ? 0.5 : 1;
+    const left = getLeftInset() + edge + LABEL_ALLOWANCE.left * scale;
+    const right = getRightInset() + edge + LABEL_ALLOWANCE.right * scale;
+    // Insets wider than the map would make fitBounds give up altogether.
     const spare = container.clientWidth - left - right;
     map.fitBounds(bounds, {
-      padding: spare > 120 ? { top: margin, bottom: margin, right, left } : margin,
+      padding: spare > 120 ? { top: edge, bottom: edge, right, left } : edge,
       ...currentView(),
       ...extra,
     });
