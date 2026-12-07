@@ -155,7 +155,12 @@ Examples: `feat(map): add station photo gallery`, `fix(data): move Optometry pin
 | Sandbox dragging behaviour | `setEditable()` and `syncNetwork()` in `src/js/map.js` |
 | Map colours, roads, 3D buildings | `src/js/basemap.js` |
 | The trip comparison panel | `src/js/planner.js` |
-| The elevation profile or energy maths | `src/js/profile.js` |
+| The elevation profile or its energy caption | `src/js/profile.js` |
+| Class-change and off-peak intervals, maintenance reserve | `OPERATIONS` at the top of `src/js/network.js` |
+| The class-change service panel | `src/js/service-panel.js` |
+| Energy assumptions (drive energy, solar yield, default solar size) | `ENERGY` at the top of `src/js/energy.js` |
+| The network energy panel | `src/js/energy-panel.js` |
+| The About dialog text | the `<dialog id="about">` block in `index.html` |
 | Wind limits | `GUST_LIMITS` in `src/js/weather.js` |
 | Cabin hotspots and their text | `HOTSPOTS` in `src/js/viewer.js` |
 | Page text, header figures, panel layout | `index.html` |

@@ -2,27 +2,35 @@
 
 An interactive presentation of **IU SkyLink**, a concept for a rooftop-to-rooftop aerial cable transit network at Indiana University Bloomington. Stations sit on existing campus buildings, so the system adds cross-campus capacity without taking new land.
 
-The site has five parts:
+**Live site: <https://harunoid.github.io/IU-SkyLink/>**
 
-- **System map** – both lines, all seven stations, and simulated cabin positions on a tilted 3D map of campus.
+![The IU SkyLink system map with the trip comparison on the left and the class-change service and network energy dashboard on the right](docs/images/overview.jpg)
+
+The site has seven parts:
+
+- **System map** – three lines, ten rooftop stations and simulated cabins on a tilted 3D map of campus.
 - **Trip comparison** – door-to-door time by SkyLink, on foot and by campus bus for any station pair, checked against IU's 15-minute passing period.
-- **Layout sandbox** – unlock the network, drag any station, and watch the cables, span lengths and trip times follow.
+- **Class-change service** – how many cabins run at class change and off-peak, the fleet behind them and the seats each passing period gets. Switching the pattern re-spaces the cabins on the map.
+- **Network energy** – how much of a year's drive energy comes from rooftop solar and regenerative braking, with a slider for the solar on each roof.
+- **Layout sandbox** – unlock the network, drag any station, and watch the cables, span lengths, trip times, fleet and energy follow.
 - **Station surveys** – a panel per station with site photos, roof elevations and clearance notes.
 - **Cabin viewer** – an orbitable 3D model of the 10-passenger cabin with annotated specifications.
 
-The map also outlines each host building from OpenStreetMap and can show a 15 m clearance corridor around every cable, the trip panel draws an elevation profile with a regenerative-braking estimate, and the header shows a live wind-based operating status.
+The map also outlines each host building from OpenStreetMap and can show a 15 m clearance corridor around every cable, the trip panel draws an elevation profile with a regenerative-braking estimate, the header shows a live wind-based operating status, and **About the project** tells the story of the concept in a few paragraphs (link straight to it with `#about`).
 
 Built for Design Practice (W200) at IU Bloomington, Fall 2026.
 
-## The network (v2)
+## The network (v3)
 
 | Line | Stations | Length |
 | --- | --- | --- |
 | Crimson Line (north–south) | Memorial Stadium · Wells Library · Indiana Memorial Union · Ballantine Hall · School of Optometry | 2.68 km |
-| Limestone Line (east–west) | Indiana Memorial Union · Hamilton Lugar School · Eigenmann Hall | 1.37 km |
-| 10th Street Relief Spur | Wells Library · Eigenmann Hall | 0.71 km |
+| Limestone Line (east–west) | Von Lee Building · Indiana Memorial Union · Hamilton Lugar School · Eigenmann Hall · Forest Quadrangle | 2.46 km |
+| 10th Street Relief Spur | Luddy Hall · Wells Library · Eigenmann Hall | 1.29 km |
 
 Continuous-loop detachable monocable, 6.0 m/s line speed, 30-second peak headway, 10-passenger cabins. That gives a theoretical 1,200 riders per hour in each direction on each line.
+
+Version 3 adds three stations asked for in the final critiques: the **Von Lee Building** on Kirkwood Avenue takes the Limestone Line west to a downtown gateway by the Sample Gates, **Forest Quadrangle** takes it on to the south-east residence halls, and **Luddy Hall** takes the 10th Street spur west so Luddy, Wells Library and Eigenmann are one ride apart.
 
 ## Architecture
 
@@ -56,6 +64,12 @@ flowchart LR
   map -. MapLibre GL JS 5 .-> cdn1((unpkg))
   basemap -. vector tiles .-> ofm((OpenFreeMap))
   viewer -. model-viewer 4 .-> cdn2((Google CDN))
+  app --> service[service-panel.js<br>class-change service]
+  app --> energyPanel[energy-panel.js<br>network energy]
+  app --> about[about.js<br>about dialog]
+  service --> network
+  energyPanel --> energy[energy.js<br>energy model]
+  energy --> network
   app --> buildings[buildings.js<br>host footprints]
   app --> weather[weather.js<br>wind status]
   planner --> profile[profile.js<br>elevation profile]
@@ -87,6 +101,11 @@ flowchart LR
 │       ├── basemap.js          Dark map style with extruded buildings
 │       ├── planner.js          SkyLink, walking and bus comparison
 │       ├── profile.js          Elevation profile and energy estimate
+│       ├── service-panel.js    Cabins, fleet and seats at class change and off-peak
+│       ├── energy.js           Yearly drive energy, solar and regenerative braking
+│       ├── energy-panel.js     Energy share, solar slider and break-even size
+│       ├── about.js            About dialog
+│       ├── dom.js              Small DOM helpers shared by the dashboard panels
 │       ├── buildings.js        Host building footprints (snapshot or live)
 │       ├── osm.js              Overpass query and geometry parsing
 │       ├── weather.js          Live wind operating status
@@ -98,7 +117,7 @@ flowchart LR
     └── fetch-campus-data.mjs   Refreshes footprints and elevations
 ```
 
-`map.js`, `planner.js`, `survey.js` and `viewer.js` do not import one another. `app.js` passes callbacks between them (for example, a planned trip is handed to the map to highlight), which keeps each module usable on its own.
+`map.js`, `planner.js`, `survey.js`, `viewer.js` and the dashboard panels do not import one another. `app.js` passes callbacks between them (for example, a planned trip is handed to the map to highlight), which keeps each module usable on its own.
 
 ## Data schema
 
@@ -136,7 +155,7 @@ Spans are straight because a monocable can only change direction inside a statio
 
 ### Coordinate provenance
 
-Four stations are placed from published coordinates: Memorial Stadium, Indiana Memorial Union, Eigenmann Hall and the Global and International Studies Building (the last two from City of Bloomington address records). Wells Library, Ballantine Hall and the School of Optometry are positioned from the campus map and marked as such in `coordinate_source`; confirm them against a survey or GIS layer before using the distances for engineering.
+Seven stations are placed from published coordinates: Memorial Stadium, Indiana Memorial Union, and, from City of Bloomington master address records, Eigenmann Hall, the Global and International Studies Building, the Von Lee Building, Forest Quadrangle and Luddy Hall. Wells Library, Ballantine Hall and the School of Optometry are positioned from the campus map and marked as such in `coordinate_source`; confirm them against a survey or GIS layer before using the distances for engineering.
 
 ### Open data
 
@@ -164,7 +183,7 @@ Every figure is door to door, and distances are geodesic, measured with [Turf.js
 | --- | --- |
 | Fare tap, elevator call and doors, each end | 45 s |
 | Elevator ride, each end | platform height ÷ 2 m/s |
-| Average wait at peak | 15 s (half the headway) |
+| Average wait | Half the interval: 15 s at class change, 30 s off-peak |
 | Cruise | span distance ÷ 6.0 m/s |
 | Passing through an intermediate station | 40 s |
 | Changing lines | 75 s |
@@ -179,7 +198,7 @@ Every figure is door to door, and distances are geodesic, measured with [Turf.js
 
 **Campus bus**
 
-`public/data/transit-matrix.json` holds a precalculated time for all 42 station pairs, written by `npm run build:transit`. It is a **modelled estimate, not a timetable**: it assumes one service comparable to IU Campus Bus Route A, with the parameters stored in the file's `service` block.
+`public/data/transit-matrix.json` holds a precalculated time for all 90 station pairs, written by `npm run build:transit`. It is a **modelled estimate, not a timetable**: it assumes one service comparable to IU Campus Bus Route A, with the parameters stored in the file's `service` block.
 
 | Component | Value |
 | --- | --- |
@@ -194,9 +213,38 @@ Replacing this file with times derived from the Bloomington Transit GTFS feed is
 
 The route search is Dijkstra's algorithm over (station, line) pairs, so staying aboard through a station and transferring there are costed differently. These are planning-level estimates, not a simulation; short hops such as Wells Library to Hamilton Lugar correctly come out faster on foot.
 
+## Class-change service
+
+The **Class-change service** panel works out, for each line, how long one cabin takes to go round: the cable both ways at 6.0 m/s, plus 40 seconds each time it passes through a station (intermediate stations twice, each terminal loop once). Dividing that by the interval gives the cabins the line needs.
+
+| | Class change | Off-peak |
+| --- | --- | --- |
+| Interval | 30 s | 60 s |
+| Cabins in service | 100 | 51 |
+| Riders an hour, each way, per line | 1,200 | 600 |
+| Seats past each line's busiest span in a 15-minute break | 1,800 | 900 |
+
+The fleet is sized for class change plus a 10% maintenance reserve: **110 cabins**. Switching the panel to off-peak doubles the interval, thins the cabins on the map and doubles the average wait in the trip comparison. The intervals and reserve are in `OPERATIONS` in `src/js/network.js`.
+
+<img src="docs/images/service-panel.jpg" alt="Class-change service panel: 100 cabins in service, fleet of 110, 1,200 riders an hour each way, 1,800 seats per 15-minute break" width="320"> <img src="docs/images/energy-panel.jpg" alt="Network energy panel: 49% of yearly drive energy from rooftop solar and regenerative braking" width="320">
+
+## Network energy
+
+The **Network energy** panel compares a year of drive energy with what the network gives back. Every assumption is in `ENERGY` at the top of `src/js/energy.js`.
+
+| Item | Assumption |
+| --- | --- |
+| Drive energy | 0.5 kWh per cabin-kilometre: Doppelmayr's figure of about 0.1 kWh per passenger-kilometre for urban gondolas, with cabins half full |
+| Service | 16 hours a day; every 30 s from 8 AM to 6 PM on 160 class days, every 60 s otherwise |
+| Off-peak power | 70% of peak, because the rope keeps running at full speed with fewer cabins on it |
+| Rooftop solar | 1,139 kWh per installed kWp a year in Bloomington; 0.2 kWp per m² of panel; 150 kWp per roof by default |
+| Regenerative braking | Platform height differences on the map, 80 kg riders, 60% recovered. Cabins going down pull cabins going up on a loop, so only a 30% surplus of downhill riders is braked into the batteries |
+
+With the default 150 kWp on each of the ten host roofs, solar and braking cover about **49%** of the yearly drive energy (1,709 + 31 of 3,530 MWh), and the network breaks even at about 310 kWp per roof. The slider lets a visitor try other sizes. On grid power alone, cable cars are estimated at about 44 g CO₂ per passenger-kilometre against 75 g for buses and 144 g for cars (Monheim et al. 2010, cited by Kremer 2015). These are planning estimates, not a drive-system model.
+
 ## Layout sandbox and clearance corridor
 
-**Edit network layout** makes every station pin draggable. While a pin moves, `network.js` re-derives each line's geometry and span lengths from the station positions, the map redraws the cables, and the open trip is re-planned, so the comparison updates as you drag. **Reset to default layout** puts every station back on its surveyed position. Nothing is saved; reloading the page also restores the default.
+**Edit network layout** makes every station pin draggable. While a pin moves, `network.js` re-derives each line's geometry and span lengths from the station positions, the map redraws the cables, and the open trip, the fleet and the energy balance are re-worked, so every panel updates as you drag. **Reset to default layout** puts every station back on its surveyed position. Nothing is saved; reloading the page also restores the default.
 
 Only horizontal distance follows a moved station. Ground elevations, platform heights and the bus matrix stay as surveyed, and the page says so while a layout is modified.
 

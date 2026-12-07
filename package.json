@@ -1,6 +1,6 @@
 {
   "name": "iu-skylink",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Interactive system map and cabin viewer for the IU SkyLink rooftop aerial transit concept",
   "private": true,
   "type": "module",
