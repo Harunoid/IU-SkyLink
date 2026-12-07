@@ -34,6 +34,20 @@ Continuous-loop detachable monocable, 6.0 m/s line speed, 30-second peak headway
 
 Version 3 adds three stations asked for in the final critiques: the **Von Lee Building** on Kirkwood Avenue takes the Limestone Line west to a downtown gateway by the Sample Gates, **Forest Quadrangle** takes it on to the south-east residence halls, and **Luddy Hall** takes the 10th Street spur west so Luddy, Wells Library and Eigenmann are one ride apart.
 
+## Tech stack
+
+| Layer | What it uses |
+| --- | --- |
+| Page | Plain HTML, CSS custom properties and JavaScript ES modules, with no framework and no build step |
+| Map | [MapLibre GL JS](https://maplibre.org/) 5.24 with [OpenFreeMap](https://openfreemap.org/) vector tiles and a custom dark style |
+| Geometry | [Turf.js](https://turfjs.org/) 7.4 for distances, line lengths and the clearance buffer |
+| Cabin viewer | Google's [`<model-viewer>`](https://modelviewer.dev/) 4.0 with a glTF (`.glb`) model |
+| Data | GeoJSON and JSON files in `public/data/`, plus live [Open-Meteo](https://open-meteo.com/) wind |
+| Tools | Node 18+ scripts in `tools/` for the bus matrix, the cabin model and the open-data refresh |
+| Hosting | GitHub Pages, served straight from `main` |
+
+MapLibre and Turf.js load from unpkg with Subresource Integrity hashes, and `<model-viewer>` loads from Google's CDN the first time the cabin viewer opens, so nothing needs installing to run or edit the site.
+
 ## Architecture
 
 No build step and no framework: static files served as they are, with ES modules loaded natively by the browser.
@@ -325,6 +339,9 @@ The repository root is the site. On GitHub: **Settings → Pages → Build and d
 
 ## Credits
 
+- Concept, design and research by **Harun Bilici**, Architecture, Indiana University Bloomington, for Design Practice (W200), Fall 2026
+- Station coordinates from the [City of Bloomington master address records](https://bloomington.in.gov/master_address); ground elevations from the [USGS 3DEP Elevation Point Query Service](https://apps.nationalmap.gov/epqs/)
+- Energy figures from Doppelmayr's published urban ropeway consumption and Monheim et al. (2010), cited by Kremer (2015); see [Network energy](#network-energy)
 - Building footprints © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL); elevation from the U.S. Geological Survey; weather data by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0)
 - Basemap tiles by [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://www.openmaptiles.org/), data from [OpenStreetMap](https://www.openstreetmap.org/copyright)
 - [MapLibre GL JS](https://maplibre.org/), [Turf.js](https://turfjs.org/) and [`<model-viewer>`](https://modelviewer.dev/)
