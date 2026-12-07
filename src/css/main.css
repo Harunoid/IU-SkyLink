@@ -122,6 +122,10 @@ svg {
   font-size: var(--text-sm);
 }
 
+.site-header__about {
+  background: transparent;
+}
+
 .wind-status {
   display: flex;
   align-items: center;
@@ -1454,6 +1458,99 @@ svg {
   text-align: end;
 }
 
+/* About dialog (shares the viewer's header)
+   -------------------------------------------------------------------------- */
+.about {
+  inline-size: min(52rem, calc(100vw - 2rem));
+  max-block-size: min(46rem, calc(100dvh - 2rem));
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--slate-900);
+  color: var(--color-text);
+  box-shadow: var(--glass-shadow);
+  overflow: hidden;
+}
+
+.about[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.about::backdrop {
+  background: rgb(11 15 20 / 0.7);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.about__body {
+  padding: var(--space-5);
+  overflow-y: auto;
+}
+
+.about__lead {
+  max-inline-size: 42rem;
+  margin-block-end: var(--space-5);
+  font-size: var(--text-lg);
+  line-height: 1.55;
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.about__wide {
+  grid-column: 1 / -1;
+}
+
+.about h3 {
+  margin-block-end: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.about p,
+.about__timeline li {
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.about__timeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.about__timeline li {
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-block-start: 3px solid var(--slate-500);
+  border-radius: var(--radius-sm);
+  background: rgb(238 237 235 / 0.04);
+}
+
+.about__timeline li:last-child {
+  border-block-start-color: var(--iu-crimson-bright);
+  background: rgb(153 0 0 / 0.16);
+}
+
+.about__timeline strong {
+  display: block;
+  margin-block-end: var(--space-1);
+}
+
+.about .about__credit {
+  margin-block-start: var(--space-5);
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
 /* Station survey dialog (shares the viewer's header)
    -------------------------------------------------------------------------- */
 .survey {
@@ -1699,6 +1796,15 @@ svg {
     inset-block-start: calc(var(--space-2) + 2.5rem);
     inset-inline: var(--space-2);
     max-inline-size: none;
+  }
+
+  .about__grid,
+  .about__timeline {
+    grid-template-columns: 1fr;
+  }
+
+  .about__body {
+    padding: var(--space-4);
   }
 
   .survey__body {

@@ -51,6 +51,10 @@
         </div>
       </div>
 
+      <button type="button" class="button button--small site-header__about" data-action="open-about">
+        About the project
+      </button>
+
       <p class="wind-status" data-wind-status hidden>
         <span class="wind-status__dot" aria-hidden="true"></span>
         <span>
@@ -281,6 +285,85 @@
         </section>
       </div>
     </main>
+
+    <dialog id="about" class="about" aria-labelledby="about-heading">
+      <header class="viewer__header">
+        <div>
+          <h2 id="about-heading">About IU SkyLink</h2>
+          <p>A rooftop aerial transit concept for Indiana University Bloomington</p>
+        </div>
+        <button type="button" class="icon-button" data-action="close" aria-label="Close about">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </header>
+
+      <div class="about__body">
+        <p class="about__lead">
+          A fifteen-minute passing period is not long enough to cross IU Bloomington. From the
+          Memorial Stadium lots to Ballantine Hall is close to half an hour on foot, uphill, and
+          the buses share the same crowded streets. SkyLink lifts that trip onto cables strung
+          between the roofs of buildings the university already owns.
+        </p>
+
+        <div class="about__grid">
+          <section>
+            <h3>The idea</h3>
+            <p>
+              Ten-passenger cabins on a continuously moving cable, a cabin every 30 seconds at
+              class change, stations on existing rooftops so no land is bought and no trees come
+              down. Two elevators at every station give step-free, level boarding, and riders pay
+              with a CrimsonCard or any contactless card or phone.
+            </p>
+          </section>
+
+          <section>
+            <h3>Powered by its own roofs</h3>
+            <p>
+              Solar on each host roof and regenerative braking on downhill spans feed battery
+              banks in every station. The cabins are aluminium and polycarbonate modules built to
+              be refurbished rather than replaced.
+            </p>
+          </section>
+
+          <section class="about__wide">
+            <h3>How the network changed</h3>
+            <ol class="about__timeline">
+              <li>
+                <strong>First prototype</strong>
+                A north–south line from the stadium through the IMU, sketched and tested with
+                students and faculty.
+              </li>
+              <li>
+                <strong>After user testing</strong>
+                A second elevator at every station, tap-to-pay for residents and game-day
+                visitors, and the 10th Street spur so east-side trips skip the IMU.
+              </li>
+              <li>
+                <strong>After the final critiques</strong>
+                Luddy Hall, Forest Quad and the Von Lee building join the network, and the
+                service and energy panels show that enough cabins run and how much of the power
+                the network makes itself.
+              </li>
+            </ol>
+          </section>
+
+          <section class="about__wide">
+            <h3>About the numbers</h3>
+            <p>
+              Station positions, ground levels and building outlines come from public records and
+              open data. Trip times, fleet size, energy and the campus bus times are planning
+              estimates from stated assumptions, not measurements; each panel explains how its
+              figures are worked out.
+            </p>
+          </section>
+        </div>
+
+        <p class="about__credit">
+          Designed by Harun Bilici, Architecture, Indiana University Bloomington. A student concept,
+          not affiliated with or endorsed by the university.
+        </p>
+      </div>
+    </dialog>
 
     <dialog id="station-survey" class="survey" aria-labelledby="survey-heading">
       <header class="viewer__header">

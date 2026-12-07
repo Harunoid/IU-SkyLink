@@ -3,6 +3,7 @@
  * planner, the layout sandbox and the dialogs together. The modules never import each
  * other; all cross-talk goes through the callbacks set up here.
  */
+import { createAboutDialog } from './about.js';
 import { loadHostBuildings } from './buildings.js';
 import { createEnergyPanel } from './energy-panel.js';
 import { createTransitMap } from './map.js';
@@ -43,6 +44,10 @@ async function start() {
   const status = document.querySelector('[data-app-status]');
 
   startWindStatus(document.querySelector('[data-wind-status]'));
+
+  // Independent of the network data, so it works even if that fails to load.
+  const about = createAboutDialog(document.getElementById('about'));
+  document.querySelector('[data-action="open-about"]').addEventListener('click', about.open);
 
   const transitMatrixRequest = loadOptionalJson(TRANSIT_MATRIX_URL);
   const surveysRequest = loadOptionalJson(STATION_SURVEYS_URL);
