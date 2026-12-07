@@ -1762,6 +1762,20 @@ svg {
     padding-inline: var(--space-4);
   }
 
+  /* Keep the About button on the brand's row. */
+  .brand {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+
+  .site-header__about-more {
+    display: none;
+  }
+
+  .wind-status {
+    margin-inline-start: 0;
+  }
+
   .hud {
     overflow: visible;
   }
