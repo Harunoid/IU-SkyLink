@@ -299,6 +299,17 @@ The basemap is drawn in the browser by MapLibre GL JS from [OpenFreeMap](https:/
 
 If the tile service cannot be reached, the lines, stations and planner still work on a plain background.
 
+## Accessibility and phones
+
+<img src="docs/images/phone-map.jpg" alt="IU SkyLink on a phone: the header, then the 3D map with all ten station labels on screen" width="260"> <img src="docs/images/phone-trip.jpg" alt="The trip comparison on a phone: SkyLink 10 minutes, walking 29, campus bus 18, with the elevation profile below" width="260">
+
+- **Keyboard.** Every control, station pin and dialog is reachable with Tab, in reading order. Enter on a pin opens its station card, Esc closes a dialog and returns focus to what opened it, and a skip link jumps to the trip planner.
+- **Screen readers and voice control.** Panels are labelled regions, trip results are announced as they change, and the energy bar and elevation profile carry text descriptions. Each pin's spoken name starts with its visible label, so "IMU Hub" can be said as shown.
+- **Contrast and motion.** Text meets WCAG AA contrast. With *Reduce motion* turned on, the cabins hold still, and map moves and panel transitions jump instead of gliding.
+- **Phones.** Below 52rem wide, or under 30rem tall (a phone held sideways), the panels stack under a full-width map, and station labels shrink to fit.
+
+The page, the About, survey and cabin dialogs, a station card and the layout sandbox pass an [axe-core](https://github.com/dequelabs/axe-core) 4.14 audit with no violations at desktop, phone and sideways-phone sizes.
+
 ## Running locally
 
 ES modules and `fetch` need an HTTP origin, so open the site through a local server rather than from the file system.
