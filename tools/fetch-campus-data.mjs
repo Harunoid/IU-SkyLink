@@ -99,7 +99,14 @@ async function fetchGroundElevation([lng, lat]) {
 /** Building height from OSM tags, where mappers have recorded one. */
 function taggedHeight(tags) {
   const height = Number.parseFloat(tags.height);
-  if (Number.isFinite(height)) return { meters: round(height, 1), source: 'OSM height tag' };
+  if (Number.isFinite(height)) {
+    // Mappers sometimes record feet, as in Eigenmann Hall's height=147'.
+    const inFeet = /'|ft/.test(tags.height);
+    return {
+      meters: round(inFeet ? height * 0.3048 : height, 1),
+      source: inFeet ? `OSM height tag (${tags.height})` : 'OSM height tag',
+    };
+  }
   const levels = Number.parseFloat(tags['building:levels']);
   if (Number.isFinite(levels)) {
     return { meters: round(levels * 4, 1), source: `OSM building:levels (${levels} × 4.0 m)` };
