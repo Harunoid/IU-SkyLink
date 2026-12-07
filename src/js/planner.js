@@ -27,9 +27,13 @@ export function createTripPlanner(form, network, { onTripChange } = {}) {
   const results = document.getElementById(form.dataset.results);
   const lineById = new Map(network.lines.map((line) => [line.id, line]));
 
+  // Short names keep both pickers readable side by side; the full name is
+  // still offered as each option's tooltip.
   for (const select of [originSelect, destinationSelect]) {
     for (const station of network.stations.values()) {
-      select.add(new Option(station.name, station.id));
+      const option = new Option(station.short_name, station.id);
+      option.title = station.name;
+      select.add(option);
     }
   }
 

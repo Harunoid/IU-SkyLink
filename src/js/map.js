@@ -18,7 +18,11 @@ const SIMULATION_SPEEDUP = 8;
 const SIMULATION_FRAME_MS = 1000 / 30;
 
 /** Stations whose label would collide with a neighbour's on the default side. */
-const LABEL_SIDE = { gisb: 'below', imu: 'left' };
+const LABEL_SIDE = { gisb: 'below', imu: 'above', vonlee: 'left', ballantine: 'left' };
+
+/** Room for station labels beside the outermost pins, in px. */
+const LABEL_ALLOWANCE = { left: 72, right: 96 };
+const COMPACT_MAP_WIDTH_PX = 640;
 
 const CABIN_COLOR = { crimson: '#ff8a8a' };
 const HOST_BUILDING_COLOR = '#cfc8b8';
@@ -43,11 +47,12 @@ const lineFeature = (line) => ({
  *   Called continuously while a station is dragged in edit mode.
  * @param {() => number} [options.getLeftInset] Width in px of any panel
  *   overlapping the map's left edge, so fitted views stay clear of it.
+ * @param {() => number} [options.getRightInset] The same for the right edge.
  */
 export function createTransitMap(
   container,
   network,
-  { onStationAction, onStationMove, getLeftInset = () => 0 } = {},
+  { onStationAction, onStationMove, getLeftInset = () => 0, getRightInset = () => 0 } = {},
 ) {
   const { maplibregl } = window;
   if (!maplibregl) throw new Error('MapLibre GL JS failed to load');
@@ -73,7 +78,9 @@ export function createTransitMap(
     else map.once('load', resolve);
   });
 
-  let fleets = network.lines.map((line) => createCabinFleet(line));
+  const buildFleets = () =>
+    network.lines.map((line) => createCabinFleet(line, network.headwaySeconds));
+  let fleets = buildFleets();
   const simulation = createSimulation(map, () => fleets);
   const hiddenLines = new Set();
   let isCorridorVisible = false;
@@ -187,6 +194,13 @@ export function createTransitMap(
       .setPopup(popup)
       .addTo(map);
     marker.getElement().setAttribute('aria-label', `${station.name} station`);
+    // Bring the station into the open map between the panel columns, low
+    // enough that its card has room above it.
+    popup.on('open', () => {
+      const offsetX = (getLeftInset() - getRightInset()) / 2;
+      const offsetY = Math.min(120, container.clientHeight * 0.2);
+      map.easeTo({ center: station.coordinates, offset: [offsetX, offsetY], duration: 600 });
+    });
     marker.on('drag', () => onStationMove?.(station.id, marker.getLngLat().toArray()));
     stationMarkers.set(station.id, marker);
   }
@@ -205,14 +219,24 @@ export function createTransitMap(
       (box, coordinate) => box.extend(coordinate),
       new maplibregl.LngLatBounds(coordinates[0], coordinates[0]),
     );
+    // Phones get tighter margins: the labels can overlap the edge a little.
+    const isCompact = container.clientWidth < COMPACT_MAP_WIDTH_PX;
+    const edge = isCompact ? Math.min(margin, 16) : margin;
+    const scale = isCompact ? 0.5 : 1;
+    const left = getLeftInset() + edge + LABEL_ALLOWANCE.left * scale;
+    const right = getRightInset() + edge + LABEL_ALLOWANCE.right * scale;
+    // Insets wider than the map would make fitBounds give up altogether.
+    const spare = container.clientWidth - left - right;
     map.fitBounds(bounds, {
-      padding: { top: margin, bottom: margin, right: margin, left: getLeftInset() + margin },
+      padding: spare > 120 ? { top: edge, bottom: edge, right, left } : edge,
       ...currentView(),
       ...extra,
     });
   };
-  const stationCoordinates = [...network.stations.values()].map((station) => station.coordinates);
-  const fitNetwork = () => fitTo(stationCoordinates, 56);
+  const stationCoordinates = () =>
+    [...network.stations.values()].map((station) => station.coordinates);
+  /** @param {object} [options] Extra fitBounds options, such as `{ animate: false }`. */
+  const fitNetwork = (options) => fitTo(stationCoordinates(), 40, options);
   fitNetwork();
 
   return {
@@ -264,7 +288,7 @@ export function createTransitMap(
         const current = marker.getLngLat();
         if (current.lng !== lng || current.lat !== lat) marker.setLngLat([lng, lat]);
       }
-      fleets = network.lines.map((line) => createCabinFleet(line));
+      fleets = buildFleets();
       styleReady.then(() => {
         for (const line of network.lines) {
           map.getSource(line.id)?.setData(lineFeature(line));
@@ -276,6 +300,12 @@ export function createTransitMap(
         // frame, which never comes when motion is reduced or the tab is hidden.
         simulation.redraw();
       });
+    },
+
+    /** Re-spaces the cabins after the service interval changes. */
+    setHeadway() {
+      fleets = buildFleets();
+      styleReady.then(() => simulation.redraw());
     },
 
     /** Restarts the cabin animation loop, for use after a layout reset. */
@@ -380,7 +410,10 @@ function stationPopup(station, network, onStationAction) {
   addFact('Address', station.address);
   addFact('Access', accessSummary(station));
   addFact('Fare', station.fare_media.join(' · '));
-  addFact('Peak headway', `${OPERATIONS.peakHeadwaySeconds} s`);
+  addFact(
+    'Cabin every',
+    `${OPERATIONS.peakHeadwaySeconds} s at class change, ${OPERATIONS.offPeakHeadwaySeconds} s off-peak`,
+  );
   const elevation = platformElevation(station);
   if (elevation !== null) {
     addFact(
@@ -423,15 +456,15 @@ function accessSummary(station) {
 }
 
 /**
- * Cabins for one line, spaced by the peak headway and shuttling end to end.
- * Positions are a pure function of elapsed time, so hiding a line and
+ * Cabins for one line, spaced by the service interval and shuttling end to
+ * end. Positions are a pure function of elapsed time, so hiding a line and
  * showing it again never leaves the fleet out of step.
  */
-function createCabinFleet(line) {
+function createCabinFleet(line, headwaySeconds) {
   const path = line.coordinates;
   const length = pathLengthMeters(path);
   const loopLength = 2 * length;
-  const spacing = OPERATIONS.lineSpeedMps * OPERATIONS.peakHeadwaySeconds;
+  const spacing = OPERATIONS.lineSpeedMps * headwaySeconds;
   // A line squashed to nothing mid-drag carries no cabins until it has length again.
   const isRunnable = Number.isFinite(length) && length > 0;
   const cabinCount = isRunnable ? Math.max(2, Math.floor(loopLength / spacing)) : 0;

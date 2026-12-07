@@ -12,14 +12,17 @@ import { distanceMeters, pathLengthMeters } from './geo.js';
 export const OPERATIONS = Object.freeze({
   lineSpeedMps: 6.0,
   peakHeadwaySeconds: 30,
+  offPeakHeadwaySeconds: 60,
   cabinCapacity: 10,
+  /** Share of the in-service fleet held back for maintenance rotation. */
+  spareCabinShare: 0.1,
   /** Fare tap, elevator call and doors at each end of the trip. */
   stationEntrySeconds: 45,
   /** Elevator travel between street and rooftop platform. */
   elevatorSpeedMps: 2.0,
   /** Used for the elevator ride where a platform height is not surveyed. */
   defaultPlatformHeightM: 25,
-  /** Cabins detach and creep through intermediate stations. */
+  /** Cabins detach and creep through intermediate stations and terminal loops. */
   throughStationSeconds: 40,
   /** Platform-to-platform walk and re-boarding when changing lines. */
   transferSeconds: 75,
@@ -80,7 +83,13 @@ export function buildNetwork(featureCollection) {
     }
   }
 
-  const network = { stations, lines, edges: new Map(), transit: null };
+  const network = {
+    stations,
+    lines,
+    edges: new Map(),
+    transit: null,
+    headwaySeconds: OPERATIONS.peakHeadwaySeconds,
+  };
   refreshGeometry(network);
   return network;
 }
@@ -134,6 +143,70 @@ export function isLayoutModified(network) {
     ({ coordinates, surveyedCoordinates }) =>
       coordinates[0] !== surveyedCoordinates[0] || coordinates[1] !== surveyedCoordinates[1],
   );
+}
+
+/** Service patterns a rider might meet: the class-change peak and the rest of the day. */
+export const SERVICE_PATTERNS = Object.freeze({
+  peak: { id: 'peak', label: 'Class change', headwaySeconds: OPERATIONS.peakHeadwaySeconds },
+  offPeak: { id: 'offPeak', label: 'Off-peak', headwaySeconds: OPERATIONS.offPeakHeadwaySeconds },
+});
+
+/** Switches the cabin interval that waits, fleets and capacity are worked out from. */
+export function setHeadway(network, headwaySeconds) {
+  if (Number.isFinite(headwaySeconds) && headwaySeconds > 0) {
+    network.headwaySeconds = headwaySeconds;
+  }
+}
+
+/** One-direction throughput of a line at a given cabin interval. */
+export function capacityPerHour(headwaySeconds = OPERATIONS.peakHeadwaySeconds) {
+  return (3600 / headwaySeconds) * OPERATIONS.cabinCapacity;
+}
+
+/**
+ * Cabins a line needs to hold its interval. A cabin's round trip is the
+ * cable both ways plus its time creeping through each station: intermediate
+ * stations twice (once each way) and each terminal loop once.
+ */
+export function lineService(line, headwaySeconds) {
+  const stationPasses = Math.max(0, 2 * (line.stations.length - 2)) + 2;
+  const cruiseSeconds = (2 * line.lengthMeters) / OPERATIONS.lineSpeedMps;
+  const roundTripSeconds = cruiseSeconds + stationPasses * OPERATIONS.throughStationSeconds;
+  const cabins = Math.ceil(roundTripSeconds / headwaySeconds);
+  const cabinsOnCable = Math.min(cabins, Math.floor(cruiseSeconds / headwaySeconds));
+  return {
+    lineId: line.id,
+    lengthMeters: line.lengthMeters,
+    stationCount: line.stations.length,
+    roundTripSeconds,
+    cabins,
+    cabinsOnCable,
+    cabinsInStations: cabins - cabinsOnCable,
+    capacityPerHour: capacityPerHour(headwaySeconds),
+  };
+}
+
+/**
+ * Network-wide service at a given interval. The fleet is sized for the
+ * class-change peak plus a maintenance reserve, whatever pattern is shown.
+ */
+export function networkService(network, headwaySeconds = network.headwaySeconds) {
+  const lines = network.lines.map((line) => lineService(line, headwaySeconds));
+  const peakCabins = network.lines
+    .map((line) => lineService(line, OPERATIONS.peakHeadwaySeconds).cabins)
+    .reduce((sum, cabins) => sum + cabins, 0);
+  const cabins = lines.reduce((sum, line) => sum + line.cabins, 0);
+  const fleet = peakCabins + Math.ceil(peakCabins * OPERATIONS.spareCabinShare);
+  return {
+    headwaySeconds,
+    lines,
+    cabins,
+    fleet,
+    cabinsInReserve: fleet - cabins,
+    /** Seats past each line's busiest point, both directions, in one passing period. */
+    seatsPerPassingPeriod:
+      lines.length * 2 * capacityPerHour(headwaySeconds) * (OPERATIONS.passingPeriodSeconds / 3600),
+  };
 }
 
 /**
@@ -231,7 +304,13 @@ export function planTrip(network, originId, destinationId) {
   const origin = network.stations.get(originId);
   const destination = network.stations.get(destinationId);
   const rideMeters = legs.reduce((sum, leg) => sum + leg.meters, 0);
-  const skylink = skylinkBreakdown(origin, destination, rideMeters, arrival.seconds);
+  const skylink = skylinkBreakdown(
+    origin,
+    destination,
+    rideMeters,
+    arrival.seconds,
+    network.headwaySeconds,
+  );
   const walk = walkBreakdown(origin, destination);
   const bus = network.transit?.pairs[`${originId}|${destinationId}`] ?? null;
 
@@ -256,10 +335,11 @@ const elevatorSeconds = (station) =>
   (station.platform_height_m ?? OPERATIONS.defaultPlatformHeightM) / OPERATIONS.elevatorSpeedMps;
 
 /** Door-to-door SkyLink time, split into the parts a rider experiences. */
-function skylinkBreakdown(origin, destination, rideMeters, inSystemSeconds) {
+function skylinkBreakdown(origin, destination, rideMeters, inSystemSeconds, headwaySeconds) {
   const cruiseSeconds = rideMeters / OPERATIONS.lineSpeedMps;
   const parts = {
-    waitSeconds: OPERATIONS.peakHeadwaySeconds / 2,
+    // Riders turn up at random, so the average wait is half the interval.
+    waitSeconds: headwaySeconds / 2,
     accessSeconds:
       2 * OPERATIONS.stationEntrySeconds + elevatorSeconds(origin) + elevatorSeconds(destination),
     cruiseSeconds,
@@ -299,5 +379,5 @@ function buildProfile(network, origin, spans) {
 
 /** Theoretical one-direction throughput of a line at peak headway. */
 export function peakCapacityPerHour() {
-  return (3600 / OPERATIONS.peakHeadwaySeconds) * OPERATIONS.cabinCapacity;
+  return capacityPerHour(OPERATIONS.peakHeadwaySeconds);
 }

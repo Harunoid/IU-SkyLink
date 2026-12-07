@@ -14,7 +14,7 @@
     "station_type": "Through station and junction for the 10th Street spur",
     "clearance_notes": [
       "Platform is placed on the lower block so cables pass beside, not over, the taller tower.",
-      "The spur leaves eastward along the 10th Street corridor to avoid crossing the Arboretum canopy.",
+      "The 10th Street spur leaves both ways along the street corridor, west to Luddy Hall and east to Eigenmann, so neither span crosses the Arboretum canopy.",
       "Deflection bay turns the Crimson Line toward the IMU inside the station envelope."
     ]
   },
@@ -43,6 +43,15 @@
       "Terminal return wheel is housed within the roof frame, back from the Atwater Avenue frontage."
     ]
   },
+  "vonlee": {
+    "photos": [],
+    "station_type": "End terminal with tensioning station, Kirkwood Avenue gateway",
+    "clearance_notes": [
+      "Smallest host building on the network: a three-storey block, so the station frame carries its own load down to the existing column grid rather than the roof slab.",
+      "Departing cable rises toward the IMU over the Indiana Avenue and Kirkwood Avenue intersection with full clearance for buses and delivery trucks.",
+      "Street-level entrance on Kirkwood Avenue puts the downtown end of the network one block from the Sample Gates."
+    ]
+  },
   "gisb": {
     "photos": [],
     "station_type": "Through station",
@@ -53,10 +62,28 @@
   },
   "eigenmann": {
     "photos": [],
-    "station_type": "End terminal for the Limestone Line and the spur",
+    "station_type": "Through station on the Limestone Line and terminal for the 10th Street spur",
     "clearance_notes": [
       "Highest platform on the network, so westbound cabins leave on a descending run.",
-      "Two arriving cables enter from the west on separate bays of the same platform."
+      "The Limestone Line turns south here inside the deflection bay toward Forest Quad; the spur ends on a separate bay of the same platform."
+    ]
+  },
+  "forest": {
+    "photos": [],
+    "station_type": "End terminal with return wheel and cabin maintenance bay",
+    "clearance_notes": [
+      "Platform sits on the central wing so the cable approaches over the quad's service court, not over residents' windows.",
+      "Arriving span from Eigenmann stays east of Jordan Avenue to clear the mature trees along the quad.",
+      "Overnight cabin storage here frees space at the busier central stations."
+    ]
+  },
+  "luddy": {
+    "photos": [],
+    "station_type": "End terminal for the 10th Street spur",
+    "clearance_notes": [
+      "Platform is set back from the Woodlawn Avenue frontage so the station reads as a rooftop pavilion from the street.",
+      "Span to Wells Library runs along the 10th Street corridor rather than over the wooded core of campus.",
+      "Gives Luddy School students a one-seat ride to Wells Library and the east residence halls."
     ]
   }
 }

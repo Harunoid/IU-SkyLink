@@ -3,7 +3,9 @@
  * planner, the layout sandbox and the dialogs together. The modules never import each
  * other; all cross-talk goes through the callbacks set up here.
  */
+import { createAboutDialog } from './about.js';
 import { loadHostBuildings } from './buildings.js';
+import { createEnergyPanel } from './energy-panel.js';
 import { createTransitMap } from './map.js';
 import {
   attachTransitMatrix,
@@ -12,8 +14,10 @@ import {
   moveStation,
   peakCapacityPerHour,
   resetLayout,
+  setHeadway,
 } from './network.js';
 import { createTripPlanner } from './planner.js';
+import { createServicePanel } from './service-panel.js';
 import { createStationSurvey } from './survey.js';
 import { createCabinViewer } from './viewer.js';
 import { startWindStatus } from './weather.js';
@@ -41,6 +45,10 @@ async function start() {
 
   startWindStatus(document.querySelector('[data-wind-status]'));
 
+  // Independent of the network data, so it works even if that fails to load.
+  const about = createAboutDialog(document.getElementById('about'));
+  document.querySelector('[data-action="open-about"]').addEventListener('click', about.open);
+
   const transitMatrixRequest = loadOptionalJson(TRANSIT_MATRIX_URL);
   const surveysRequest = loadOptionalJson(STATION_SURVEYS_URL);
 
@@ -65,18 +73,23 @@ async function start() {
   document.querySelector('[data-stat="capacity"]').textContent =
     peakCapacityPerHour().toLocaleString('en-US');
 
-  // On wide screens the panel column floats over the map's left edge.
+  // On wide screens the panel columns float over the map's edges.
   const panels = document.querySelector('.hud__panels');
-  const getLeftInset = () =>
-    getComputedStyle(panels).position === 'absolute'
-      ? panels.offsetLeft + panels.offsetWidth
-      : 0;
+  const insights = document.querySelector('.hud__insights');
+  const isFloating = (column) => getComputedStyle(column).position === 'absolute';
+  const getLeftInset = () => {
+    const column = isFloating(panels) ? panels : panels.parentElement;
+    return isFloating(column) ? column.offsetLeft + column.offsetWidth : 0;
+  };
+  const getRightInset = () =>
+    isFloating(insights) ? insights.offsetParent.clientWidth - insights.offsetLeft : 0;
 
   let planner;
   let transitMap;
   try {
     transitMap = createTransitMap(document.getElementById('map'), network, {
       getLeftInset,
+      getRightInset,
       onStationAction(action, stationId) {
         if (action === 'origin') planner.setOrigin(stationId);
         else if (action === 'destination') planner.setDestination(stationId);
@@ -103,6 +116,18 @@ async function start() {
     onTripChange: (trip, { layoutChanged }) => transitMap.showTrip(trip, { fit: !layoutChanged }),
   });
   planner.setTrip(DEFAULT_TRIP.origin, DEFAULT_TRIP.destination);
+  // Open on the whole network, with the sample trip drawn on it.
+  transitMap.fitNetwork({ animate: false });
+
+  // Dashboard: cabins at class change and the yearly energy balance.
+  const servicePanel = createServicePanel(document.querySelector('[data-service-panel]'), network, {
+    onPatternChange({ headwaySeconds }) {
+      setHeadway(network, headwaySeconds);
+      transitMap.setHeadway();
+      planner.refresh();
+    },
+  });
+  const energyPanel = createEnergyPanel(document.querySelector('[data-energy-panel]'), network);
 
   for (const toggle of document.querySelectorAll('input[data-line]')) {
     toggle.addEventListener('change', () => {
@@ -127,6 +152,8 @@ async function start() {
   function syncLayout() {
     transitMap.syncNetwork();
     planner.refresh();
+    servicePanel.refresh();
+    energyPanel.refresh();
     const isModified = isLayoutModified(network);
     resetLayoutButton.hidden = !isModified;
     sandboxNote.hidden = !isModified;
