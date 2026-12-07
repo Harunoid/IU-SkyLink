@@ -40,55 +40,60 @@ No build step and no framework: static files served as they are, with ES modules
 
 ```mermaid
 flowchart LR
-  data[(public/data/<br>skylink-data.geojson)] --> network
-  subgraph src/js
-    app[app.js<br>entry point and wiring]
-    network[network.js<br>data model and routing]
-    map[map.js<br>MapLibre 3D map]
-    basemap[basemap.js<br>map style]
-    planner[planner.js<br>trip comparison UI]
-    survey[survey.js<br>station survey dialog]
-    viewer[viewer.js<br>3D cabin dialog]
-    geo[geo.js<br>Turf.js wrappers]
-  end
-  matrix[(transit-matrix.json)] --> network
-  surveys[(stations.json)] --> survey
-  app --> survey
-  network --> geo
-  map --> geo
-  geo -. Turf.js 7 .-> cdn1
-  app --> network
-  app --> map
-  app --> planner
-  app --> viewer
-  planner --> network
-  map --> basemap
-  map -. MapLibre GL JS 5 .-> cdn1((unpkg))
-  basemap -. vector tiles .-> ofm((OpenFreeMap))
-  viewer -. model-viewer 4 .-> cdn2((Google CDN))
+  app[app.js<br>entry point and wiring]
+
+  app --> map[map.js<br>3D map and cabins]
+  app --> planner[planner.js<br>trip comparison]
   app --> service[service-panel.js<br>class-change service]
   app --> energyPanel[energy-panel.js<br>network energy]
+  app --> network[network.js<br>network model and routing]
+  app --> survey[survey.js<br>station survey]
+  app --> viewer[viewer.js<br>3D cabin viewer]
   app --> about[about.js<br>about dialog]
-  service --> network
-  energyPanel --> energy[energy.js<br>energy model]
-  energy --> network
   app --> buildings[buildings.js<br>host footprints]
   app --> weather[weather.js<br>wind status]
+
+  map --> basemap[basemap.js<br>map style]
+  map --> geo[geo.js<br>Turf.js wrappers]
+  map --> network
   planner --> profile[profile.js<br>elevation profile]
+  planner --> network
+  profile --> network
+  service --> dom[dom.js<br>panel helpers]
+  service --> network
+  energyPanel --> dom
+  energyPanel --> energy[energy.js<br>energy model]
+  energy --> network
+  survey --> network
+  survey --> surveys[(stations.json)]
+  network --> geo
+  network --> geojson[(skylink-data.geojson)]
+  network --> matrix[(transit-matrix.json)]
+  viewer --> glb[(skylink-cabin.glb)]
   buildings --> osm[osm.js<br>Overpass parsing]
-  buildings -. fallback .-> overpass((Overpass API))
-  weather -.-> meteo((Open-Meteo))
-  viewer --> glb[(public/models/<br>skylink-cabin.glb)]
+  buildings --> footprints[(campus-buildings.geojson)]
+
+  geo -.->|"Turf.js 7"| unpkg((unpkg))
+  map -.->|"MapLibre GL JS 5"| unpkg
+  basemap -.->|"vector tiles"| ofm((OpenFreeMap))
+  viewer -.->|"model-viewer 4"| google((Google CDN))
+  buildings -.->|"fallback"| overpass((Overpass API))
+  weather -.->|"wind and gusts"| meteo((Open-Meteo))
 ```
 
 ```
 .
 ├── index.html                  Page markup: header, map, panels, dialogs
+├── package.json                npm scripts for the local server and data tools
+├── docs/
+│   ├── updating-the-site.md    How to edit, preview and publish
+│   └── images/                 README screenshots
 ├── public/
 │   ├── data/
-│   │   ├── skylink-data.geojson    Stations and alignments
-│   │   ├── stations.json           Survey photos and clearance notes
-│   │   └── transit-matrix.json     Campus bus estimates (generated)
+│   │   ├── skylink-data.geojson      Stations and alignments
+│   │   ├── campus-buildings.geojson  Host building footprints (OpenStreetMap snapshot)
+│   │   ├── stations.json             Survey photos and clearance notes
+│   │   └── transit-matrix.json       Campus bus estimates (generated)
 │   ├── images/stations/            Survey photos
 │   └── models/skylink-cabin.glb    Cabin model (generated)
 ├── src/
@@ -109,7 +114,7 @@ flowchart LR
 │       ├── about.js            About dialog
 │       ├── dom.js              Small DOM helpers shared by the dashboard panels
 │       ├── buildings.js        Host building footprints (snapshot or live)
-│       ├── osm.js              Overpass query and geometry parsing
+│       ├── osm.js              Overpass query, geometry parsing, host matching
 │       ├── weather.js          Live wind operating status
 │       ├── survey.js           Station survey photos and section card
 │       └── viewer.js           model-viewer setup, camera presets, hotspots
@@ -119,7 +124,7 @@ flowchart LR
     └── fetch-campus-data.mjs   Refreshes footprints and elevations
 ```
 
-`map.js`, `planner.js`, `survey.js`, `viewer.js` and the dashboard panels do not import one another. `app.js` passes callbacks between them (for example, a planned trip is handed to the map to highlight), which keeps each module usable on its own.
+Arrows point from a module to what it imports or reads; dotted arrows leave the site. `map.js`, `planner.js`, `survey.js`, `viewer.js` and the dashboard panels do not import one another. `app.js` passes callbacks between them (for example, a planned trip is handed to the map to highlight), which keeps each module usable on its own.
 
 ## Data schema
 
