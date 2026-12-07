@@ -23,6 +23,13 @@ const LABEL_SIDE = { gisb: 'below', imu: 'above', vonlee: 'left', ballantine: 'l
 /** Room for station labels beside the outermost pins, in px. */
 const LABEL_ALLOWANCE = { left: 72, right: 96 };
 const COMPACT_MAP_WIDTH_PX = 640;
+const COMPACT_MAP_HEIGHT_PX = 400;
+/**
+ * Phones trade some label room for a larger network. The right-hand labels
+ * can overlap the edge a little, but Von Lee, the west terminal, is labelled
+ * on its left, so that side keeps its full allowance.
+ */
+const COMPACT_LABEL_SCALE = { left: 1, right: 0.5 };
 
 const CABIN_COLOR = { crimson: '#ff8a8a' };
 const HOST_BUILDING_COLOR = '#cfc8b8';
@@ -193,7 +200,7 @@ export function createTransitMap(
       .setLngLat(station.coordinates)
       .setPopup(popup)
       .addTo(map);
-    marker.getElement().setAttribute('aria-label', `${station.name} station`);
+    marker.getElement().setAttribute('aria-label', stationAccessibleName(station));
     // Bring the station into the open map between the panel columns, low
     // enough that its card has room above it.
     popup.on('open', () => {
@@ -219,12 +226,12 @@ export function createTransitMap(
       (box, coordinate) => box.extend(coordinate),
       new maplibregl.LngLatBounds(coordinates[0], coordinates[0]),
     );
-    // Phones get tighter margins: the labels can overlap the edge a little.
-    const isCompact = container.clientWidth < COMPACT_MAP_WIDTH_PX;
+    const isCompact =
+      container.clientWidth < COMPACT_MAP_WIDTH_PX || container.clientHeight < COMPACT_MAP_HEIGHT_PX;
     const edge = isCompact ? Math.min(margin, 16) : margin;
-    const scale = isCompact ? 0.5 : 1;
-    const left = getLeftInset() + edge + LABEL_ALLOWANCE.left * scale;
-    const right = getRightInset() + edge + LABEL_ALLOWANCE.right * scale;
+    const scale = isCompact ? COMPACT_LABEL_SCALE : { left: 1, right: 1 };
+    const left = getLeftInset() + edge + LABEL_ALLOWANCE.left * scale.left;
+    const right = getRightInset() + edge + LABEL_ALLOWANCE.right * scale.right;
     // Insets wider than the map would make fitBounds give up altogether.
     const spare = container.clientWidth - left - right;
     map.fitBounds(bounds, {
@@ -361,6 +368,20 @@ export function createTransitMap(
   };
 }
 
+/**
+ * The marker's spoken name starts with its visible label, so voice control
+ * users can say what they see ("IMU Hub"), and adds the full name if the
+ * label is a shortening of it.
+ */
+function stationAccessibleName(station) {
+  const words = (text) => text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const nameWords = new Set(words(station.name));
+  const label = station.short_name ?? station.name;
+  return words(label).every((word) => nameWords.has(word))
+    ? `${station.name} station`
+    : `${label} station, ${station.name}`;
+}
+
 function stationPin(station) {
   const pin = document.createElement('div');
   pin.className = 'station-pin';
@@ -382,7 +403,8 @@ function stationPopup(station, network, onStationAction) {
   const root = document.createElement('article');
   root.className = 'station-card';
 
-  const heading = document.createElement('h3');
+  // h2: the card sits in the map region, straight after the page's h1.
+  const heading = document.createElement('h2');
   heading.textContent = station.name;
   const role = document.createElement('p');
   role.className = 'station-card__role';

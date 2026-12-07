@@ -34,61 +34,80 @@ Continuous-loop detachable monocable, 6.0 m/s line speed, 30-second peak headway
 
 Version 3 adds three stations asked for in the final critiques: the **Von Lee Building** on Kirkwood Avenue takes the Limestone Line west to a downtown gateway by the Sample Gates, **Forest Quadrangle** takes it on to the south-east residence halls, and **Luddy Hall** takes the 10th Street spur west so Luddy, Wells Library and Eigenmann are one ride apart.
 
+## Tech stack
+
+| Layer | What it uses |
+| --- | --- |
+| Page | Plain HTML, CSS custom properties and JavaScript ES modules, with no framework and no build step |
+| Map | [MapLibre GL JS](https://maplibre.org/) 5.24 with [OpenFreeMap](https://openfreemap.org/) vector tiles and a custom dark style |
+| Geometry | [Turf.js](https://turfjs.org/) 7.4 for distances, line lengths and the clearance buffer |
+| Cabin viewer | Google's [`<model-viewer>`](https://modelviewer.dev/) 4.0 with a glTF (`.glb`) model |
+| Data | GeoJSON and JSON files in `public/data/`, plus live [Open-Meteo](https://open-meteo.com/) wind |
+| Tools | Node 18+ scripts in `tools/` for the bus matrix, the cabin model and the open-data refresh |
+| Hosting | GitHub Pages, served straight from `main` |
+
+MapLibre and Turf.js load from unpkg with Subresource Integrity hashes, and `<model-viewer>` loads from Google's CDN the first time the cabin viewer opens, so nothing needs installing to run or edit the site.
+
 ## Architecture
 
 No build step and no framework: static files served as they are, with ES modules loaded natively by the browser.
 
 ```mermaid
 flowchart LR
-  data[(public/data/<br>skylink-data.geojson)] --> network
-  subgraph src/js
-    app[app.js<br>entry point and wiring]
-    network[network.js<br>data model and routing]
-    map[map.js<br>MapLibre 3D map]
-    basemap[basemap.js<br>map style]
-    planner[planner.js<br>trip comparison UI]
-    survey[survey.js<br>station survey dialog]
-    viewer[viewer.js<br>3D cabin dialog]
-    geo[geo.js<br>Turf.js wrappers]
-  end
-  matrix[(transit-matrix.json)] --> network
-  surveys[(stations.json)] --> survey
-  app --> survey
-  network --> geo
-  map --> geo
-  geo -. Turf.js 7 .-> cdn1
-  app --> network
-  app --> map
-  app --> planner
-  app --> viewer
-  planner --> network
-  map --> basemap
-  map -. MapLibre GL JS 5 .-> cdn1((unpkg))
-  basemap -. vector tiles .-> ofm((OpenFreeMap))
-  viewer -. model-viewer 4 .-> cdn2((Google CDN))
+  app[app.js<br>entry point and wiring]
+
+  app --> map[map.js<br>3D map and cabins]
+  app --> planner[planner.js<br>trip comparison]
   app --> service[service-panel.js<br>class-change service]
   app --> energyPanel[energy-panel.js<br>network energy]
+  app --> network[network.js<br>network model and routing]
+  app --> survey[survey.js<br>station survey]
+  app --> viewer[viewer.js<br>3D cabin viewer]
   app --> about[about.js<br>about dialog]
-  service --> network
-  energyPanel --> energy[energy.js<br>energy model]
-  energy --> network
   app --> buildings[buildings.js<br>host footprints]
   app --> weather[weather.js<br>wind status]
+
+  map --> basemap[basemap.js<br>map style]
+  map --> geo[geo.js<br>Turf.js wrappers]
+  map --> network
   planner --> profile[profile.js<br>elevation profile]
+  planner --> network
+  profile --> network
+  service --> dom[dom.js<br>panel helpers]
+  service --> network
+  energyPanel --> dom
+  energyPanel --> energy[energy.js<br>energy model]
+  energy --> network
+  survey --> network
+  survey --> surveys[(stations.json)]
+  network --> geo
+  network --> geojson[(skylink-data.geojson)]
+  network --> matrix[(transit-matrix.json)]
+  viewer --> glb[(skylink-cabin.glb)]
   buildings --> osm[osm.js<br>Overpass parsing]
-  buildings -. fallback .-> overpass((Overpass API))
-  weather -.-> meteo((Open-Meteo))
-  viewer --> glb[(public/models/<br>skylink-cabin.glb)]
+  buildings --> footprints[(campus-buildings.geojson)]
+
+  geo -.->|"Turf.js 7"| unpkg((unpkg))
+  map -.->|"MapLibre GL JS 5"| unpkg
+  basemap -.->|"vector tiles"| ofm((OpenFreeMap))
+  viewer -.->|"model-viewer 4"| google((Google CDN))
+  buildings -.->|"fallback"| overpass((Overpass API))
+  weather -.->|"wind and gusts"| meteo((Open-Meteo))
 ```
 
 ```
 .
 ├── index.html                  Page markup: header, map, panels, dialogs
+├── package.json                npm scripts for the local server and data tools
+├── docs/
+│   ├── updating-the-site.md    How to edit, preview and publish
+│   └── images/                 README screenshots
 ├── public/
 │   ├── data/
-│   │   ├── skylink-data.geojson    Stations and alignments
-│   │   ├── stations.json           Survey photos and clearance notes
-│   │   └── transit-matrix.json     Campus bus estimates (generated)
+│   │   ├── skylink-data.geojson      Stations and alignments
+│   │   ├── campus-buildings.geojson  Host building footprints (OpenStreetMap snapshot)
+│   │   ├── stations.json             Survey photos and clearance notes
+│   │   └── transit-matrix.json       Campus bus estimates (generated)
 │   ├── images/stations/            Survey photos
 │   └── models/skylink-cabin.glb    Cabin model (generated)
 ├── src/
@@ -109,7 +128,7 @@ flowchart LR
 │       ├── about.js            About dialog
 │       ├── dom.js              Small DOM helpers shared by the dashboard panels
 │       ├── buildings.js        Host building footprints (snapshot or live)
-│       ├── osm.js              Overpass query and geometry parsing
+│       ├── osm.js              Overpass query, geometry parsing, host matching
 │       ├── weather.js          Live wind operating status
 │       ├── survey.js           Station survey photos and section card
 │       └── viewer.js           model-viewer setup, camera presets, hotspots
@@ -119,7 +138,7 @@ flowchart LR
     └── fetch-campus-data.mjs   Refreshes footprints and elevations
 ```
 
-`map.js`, `planner.js`, `survey.js`, `viewer.js` and the dashboard panels do not import one another. `app.js` passes callbacks between them (for example, a planned trip is handed to the map to highlight), which keeps each module usable on its own.
+Arrows point from a module to what it imports or reads; dotted arrows leave the site. `map.js`, `planner.js`, `survey.js`, `viewer.js` and the dashboard panels do not import one another. `app.js` passes callbacks between them (for example, a planned trip is handed to the map to highlight), which keeps each module usable on its own.
 
 ## Data schema
 
@@ -280,6 +299,17 @@ The basemap is drawn in the browser by MapLibre GL JS from [OpenFreeMap](https:/
 
 If the tile service cannot be reached, the lines, stations and planner still work on a plain background.
 
+## Accessibility and phones
+
+<img src="docs/images/phone-map.jpg" alt="IU SkyLink on a phone: the header, then the 3D map with all ten station labels on screen" width="260"> <img src="docs/images/phone-trip.jpg" alt="The trip comparison on a phone: SkyLink 10 minutes, walking 29, campus bus 18, with the elevation profile below" width="260">
+
+- **Keyboard.** Every control, station pin and dialog is reachable with Tab, in reading order. Enter on a pin opens its station card, Esc closes a dialog and returns focus to what opened it, and a skip link jumps to the trip planner.
+- **Screen readers and voice control.** Panels are labelled regions, trip results are announced as they change, and the energy bar and elevation profile carry text descriptions. Each pin's spoken name starts with its visible label, so "IMU Hub" can be said as shown.
+- **Contrast and motion.** Text meets WCAG AA contrast. With *Reduce motion* turned on, the cabins hold still, and map moves and panel transitions jump instead of gliding.
+- **Phones.** Below 52rem wide, or under 30rem tall (a phone held sideways), the panels stack under a full-width map, and station labels shrink to fit.
+
+The page, the About, survey and cabin dialogs, a station card and the layout sandbox pass an [axe-core](https://github.com/dequelabs/axe-core) 4.14 audit with no violations at desktop, phone and sideways-phone sizes.
+
 ## Running locally
 
 ES modules and `fetch` need an HTTP origin, so open the site through a local server rather than from the file system.
@@ -320,6 +350,9 @@ The repository root is the site. On GitHub: **Settings → Pages → Build and d
 
 ## Credits
 
+- Concept, design and research by **Harun Bilici**, Architecture, Indiana University Bloomington, for Design Practice (W200), Fall 2026
+- Station coordinates from the [City of Bloomington master address records](https://bloomington.in.gov/master_address); ground elevations from the [USGS 3DEP Elevation Point Query Service](https://apps.nationalmap.gov/epqs/)
+- Energy figures from Doppelmayr's published urban ropeway consumption and Monheim et al. (2010), cited by Kremer (2015); see [Network energy](#network-energy)
 - Building footprints © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL); elevation from the U.S. Geological Survey; weather data by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0)
 - Basemap tiles by [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://www.openmaptiles.org/), data from [OpenStreetMap](https://www.openstreetmap.org/copyright)
 - [MapLibre GL JS](https://maplibre.org/), [Turf.js](https://turfjs.org/) and [`<model-viewer>`](https://modelviewer.dev/)
