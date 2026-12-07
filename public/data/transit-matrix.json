@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-16",
+  "generated": "2026-12-07",
   "service": {
     "label": "Campus bus",
     "basis": "Modelled on a frequent campus circulator (IU Campus Bus Route A pattern)",
@@ -52,6 +52,16 @@
       "delaySeconds": 77,
       "totalSeconds": 1151
     },
+    "stadium|vonlee": {
+      "meters": 2198,
+      "intermediateStops": 4,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 314,
+      "dwellSeconds": 100,
+      "delaySeconds": 63,
+      "totalSeconds": 1017
+    },
     "stadium|gisb": {
       "meters": 1950,
       "intermediateStops": 4,
@@ -71,6 +81,26 @@
       "dwellSeconds": 125,
       "delaySeconds": 74,
       "totalSeconds": 1109
+    },
+    "stadium|forest": {
+      "meters": 2944,
+      "intermediateStops": 6,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 421,
+      "dwellSeconds": 150,
+      "delaySeconds": 84,
+      "totalSeconds": 1195
+    },
+    "stadium|luddy": {
+      "meters": 1294,
+      "intermediateStops": 2,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 185,
+      "dwellSeconds": 50,
+      "delaySeconds": 37,
+      "totalSeconds": 812
     },
     "wells|stadium": {
       "meters": 1853,
@@ -112,6 +142,16 @@
       "delaySeconds": 43,
       "totalSeconds": 872
     },
+    "wells|vonlee": {
+      "meters": 1483,
+      "intermediateStops": 3,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 212,
+      "dwellSeconds": 75,
+      "delaySeconds": 42,
+      "totalSeconds": 869
+    },
     "wells|gisb": {
       "meters": 190,
       "intermediateStops": 0,
@@ -131,6 +171,26 @@
       "dwellSeconds": 25,
       "delaySeconds": 28,
       "totalSeconds": 735
+    },
+    "wells|forest": {
+      "meters": 1096,
+      "intermediateStops": 2,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 157,
+      "dwellSeconds": 50,
+      "delaySeconds": 31,
+      "totalSeconds": 778
+    },
+    "wells|luddy": {
+      "meters": 822,
+      "intermediateStops": 1,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 117,
+      "dwellSeconds": 25,
+      "delaySeconds": 23,
+      "totalSeconds": 705
     },
     "imu|stadium": {
       "meters": 2047,
@@ -172,6 +232,16 @@
       "delaySeconds": 19,
       "totalSeconds": 678
     },
+    "imu|vonlee": {
+      "meters": 502,
+      "intermediateStops": 0,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 72,
+      "dwellSeconds": 0,
+      "delaySeconds": 14,
+      "totalSeconds": 626
+    },
     "imu|gisb": {
       "meters": 836,
       "intermediateStops": 1,
@@ -191,6 +261,26 @@
       "dwellSeconds": 100,
       "delaySeconds": 54,
       "totalSeconds": 964
+    },
+    "imu|forest": {
+      "meters": 1426,
+      "intermediateStops": 3,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 204,
+      "dwellSeconds": 75,
+      "delaySeconds": 41,
+      "totalSeconds": 860
+    },
+    "imu|luddy": {
+      "meters": 775,
+      "intermediateStops": 1,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 111,
+      "dwellSeconds": 25,
+      "delaySeconds": 22,
+      "totalSeconds": 698
     },
     "ballantine|stadium": {
       "meters": 2330,
@@ -232,6 +322,16 @@
       "delaySeconds": 16,
       "totalSeconds": 635
     },
+    "ballantine|vonlee": {
+      "meters": 763,
+      "intermediateStops": 1,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 109,
+      "dwellSeconds": 25,
+      "delaySeconds": 22,
+      "totalSeconds": 696
+    },
     "ballantine|gisb": {
       "meters": 762,
       "intermediateStops": 1,
@@ -251,6 +351,26 @@
       "dwellSeconds": 75,
       "delaySeconds": 49,
       "totalSeconds": 908
+    },
+    "ballantine|forest": {
+      "meters": 1096,
+      "intermediateStops": 2,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 157,
+      "dwellSeconds": 50,
+      "delaySeconds": 31,
+      "totalSeconds": 778
+    },
+    "ballantine|luddy": {
+      "meters": 1036,
+      "intermediateStops": 2,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 148,
+      "dwellSeconds": 50,
+      "delaySeconds": 30,
+      "totalSeconds": 768
     },
     "optometry|stadium": {
       "meters": 2690,
@@ -292,6 +412,16 @@
       "delaySeconds": 16,
       "totalSeconds": 635
     },
+    "optometry|vonlee": {
+      "meters": 637,
+      "intermediateStops": 1,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 91,
+      "dwellSeconds": 25,
+      "delaySeconds": 18,
+      "totalSeconds": 674
+    },
     "optometry|gisb": {
       "meters": 1311,
       "intermediateStops": 2,
@@ -311,6 +441,116 @@
       "dwellSeconds": 125,
       "delaySeconds": 63,
       "totalSeconds": 1045
+    },
+    "optometry|forest": {
+      "meters": 1454,
+      "intermediateStops": 3,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 208,
+      "dwellSeconds": 75,
+      "delaySeconds": 42,
+      "totalSeconds": 865
+    },
+    "optometry|luddy": {
+      "meters": 1431,
+      "intermediateStops": 3,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 204,
+      "dwellSeconds": 75,
+      "delaySeconds": 41,
+      "totalSeconds": 860
+    },
+    "vonlee|stadium": {
+      "meters": 2198,
+      "intermediateStops": 4,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 314,
+      "dwellSeconds": 100,
+      "delaySeconds": 63,
+      "totalSeconds": 1017
+    },
+    "vonlee|wells": {
+      "meters": 1483,
+      "intermediateStops": 3,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 212,
+      "dwellSeconds": 75,
+      "delaySeconds": 42,
+      "totalSeconds": 869
+    },
+    "vonlee|imu": {
+      "meters": 502,
+      "intermediateStops": 0,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 72,
+      "dwellSeconds": 0,
+      "delaySeconds": 14,
+      "totalSeconds": 626
+    },
+    "vonlee|ballantine": {
+      "meters": 763,
+      "intermediateStops": 1,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 109,
+      "dwellSeconds": 25,
+      "delaySeconds": 22,
+      "totalSeconds": 696
+    },
+    "vonlee|optometry": {
+      "meters": 637,
+      "intermediateStops": 1,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 91,
+      "dwellSeconds": 25,
+      "delaySeconds": 18,
+      "totalSeconds": 674
+    },
+    "vonlee|gisb": {
+      "meters": 1335,
+      "intermediateStops": 2,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 191,
+      "dwellSeconds": 50,
+      "delaySeconds": 38,
+      "totalSeconds": 819
+    },
+    "vonlee|eigenmann": {
+      "meters": 2392,
+      "intermediateStops": 5,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 342,
+      "dwellSeconds": 125,
+      "delaySeconds": 68,
+      "totalSeconds": 1075
+    },
+    "vonlee|forest": {
+      "meters": 1857,
+      "intermediateStops": 4,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 265,
+      "dwellSeconds": 100,
+      "delaySeconds": 53,
+      "totalSeconds": 958
+    },
+    "vonlee|luddy": {
+      "meters": 1068,
+      "intermediateStops": 2,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 153,
+      "dwellSeconds": 50,
+      "delaySeconds": 31,
+      "totalSeconds": 774
     },
     "gisb|stadium": {
       "meters": 1950,
@@ -362,6 +602,16 @@
       "delaySeconds": 37,
       "totalSeconds": 814
     },
+    "gisb|vonlee": {
+      "meters": 1335,
+      "intermediateStops": 2,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 191,
+      "dwellSeconds": 50,
+      "delaySeconds": 38,
+      "totalSeconds": 819
+    },
     "gisb|eigenmann": {
       "meters": 1081,
       "intermediateStops": 2,
@@ -371,6 +621,26 @@
       "dwellSeconds": 50,
       "delaySeconds": 31,
       "totalSeconds": 775
+    },
+    "gisb|forest": {
+      "meters": 998,
+      "intermediateStops": 1,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 143,
+      "dwellSeconds": 25,
+      "delaySeconds": 29,
+      "totalSeconds": 737
+    },
+    "gisb|luddy": {
+      "meters": 815,
+      "intermediateStops": 1,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 116,
+      "dwellSeconds": 25,
+      "delaySeconds": 23,
+      "totalSeconds": 704
     },
     "eigenmann|stadium": {
       "meters": 2588,
@@ -422,6 +692,16 @@
       "delaySeconds": 63,
       "totalSeconds": 1045
     },
+    "eigenmann|vonlee": {
+      "meters": 2392,
+      "intermediateStops": 5,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 342,
+      "dwellSeconds": 125,
+      "delaySeconds": 68,
+      "totalSeconds": 1075
+    },
     "eigenmann|gisb": {
       "meters": 1081,
       "intermediateStops": 2,
@@ -431,6 +711,206 @@
       "dwellSeconds": 50,
       "delaySeconds": 31,
       "totalSeconds": 775
+    },
+    "eigenmann|forest": {
+      "meters": 1033,
+      "intermediateStops": 2,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 148,
+      "dwellSeconds": 50,
+      "delaySeconds": 30,
+      "totalSeconds": 768
+    },
+    "eigenmann|luddy": {
+      "meters": 1798,
+      "intermediateStops": 3,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 257,
+      "dwellSeconds": 75,
+      "delaySeconds": 51,
+      "totalSeconds": 923
+    },
+    "forest|stadium": {
+      "meters": 2944,
+      "intermediateStops": 6,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 421,
+      "dwellSeconds": 150,
+      "delaySeconds": 84,
+      "totalSeconds": 1195
+    },
+    "forest|wells": {
+      "meters": 1096,
+      "intermediateStops": 2,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 157,
+      "dwellSeconds": 50,
+      "delaySeconds": 31,
+      "totalSeconds": 778
+    },
+    "forest|imu": {
+      "meters": 1426,
+      "intermediateStops": 3,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 204,
+      "dwellSeconds": 75,
+      "delaySeconds": 41,
+      "totalSeconds": 860
+    },
+    "forest|ballantine": {
+      "meters": 1096,
+      "intermediateStops": 2,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 157,
+      "dwellSeconds": 50,
+      "delaySeconds": 31,
+      "totalSeconds": 778
+    },
+    "forest|optometry": {
+      "meters": 1454,
+      "intermediateStops": 3,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 208,
+      "dwellSeconds": 75,
+      "delaySeconds": 42,
+      "totalSeconds": 865
+    },
+    "forest|vonlee": {
+      "meters": 1857,
+      "intermediateStops": 4,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 265,
+      "dwellSeconds": 100,
+      "delaySeconds": 53,
+      "totalSeconds": 958
+    },
+    "forest|gisb": {
+      "meters": 998,
+      "intermediateStops": 1,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 143,
+      "dwellSeconds": 25,
+      "delaySeconds": 29,
+      "totalSeconds": 737
+    },
+    "forest|eigenmann": {
+      "meters": 1033,
+      "intermediateStops": 2,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 148,
+      "dwellSeconds": 50,
+      "delaySeconds": 30,
+      "totalSeconds": 768
+    },
+    "forest|luddy": {
+      "meters": 1779,
+      "intermediateStops": 3,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 254,
+      "dwellSeconds": 75,
+      "delaySeconds": 51,
+      "totalSeconds": 920
+    },
+    "luddy|stadium": {
+      "meters": 1294,
+      "intermediateStops": 2,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 185,
+      "dwellSeconds": 50,
+      "delaySeconds": 37,
+      "totalSeconds": 812
+    },
+    "luddy|wells": {
+      "meters": 822,
+      "intermediateStops": 1,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 117,
+      "dwellSeconds": 25,
+      "delaySeconds": 23,
+      "totalSeconds": 705
+    },
+    "luddy|imu": {
+      "meters": 775,
+      "intermediateStops": 1,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 111,
+      "dwellSeconds": 25,
+      "delaySeconds": 22,
+      "totalSeconds": 698
+    },
+    "luddy|ballantine": {
+      "meters": 1036,
+      "intermediateStops": 2,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 148,
+      "dwellSeconds": 50,
+      "delaySeconds": 30,
+      "totalSeconds": 768
+    },
+    "luddy|optometry": {
+      "meters": 1431,
+      "intermediateStops": 3,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 204,
+      "dwellSeconds": 75,
+      "delaySeconds": 41,
+      "totalSeconds": 860
+    },
+    "luddy|vonlee": {
+      "meters": 1068,
+      "intermediateStops": 2,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 153,
+      "dwellSeconds": 50,
+      "delaySeconds": 31,
+      "totalSeconds": 774
+    },
+    "luddy|gisb": {
+      "meters": 815,
+      "intermediateStops": 1,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 116,
+      "dwellSeconds": 25,
+      "delaySeconds": 23,
+      "totalSeconds": 704
+    },
+    "luddy|eigenmann": {
+      "meters": 1798,
+      "intermediateStops": 3,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 257,
+      "dwellSeconds": 75,
+      "delaySeconds": 51,
+      "totalSeconds": 923
+    },
+    "luddy|forest": {
+      "meters": 1779,
+      "intermediateStops": 3,
+      "waitSeconds": 300,
+      "accessSeconds": 240,
+      "runSeconds": 254,
+      "dwellSeconds": 75,
+      "delaySeconds": 51,
+      "totalSeconds": 920
     }
   }
 }

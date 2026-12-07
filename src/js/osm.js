@@ -23,6 +23,9 @@ const HOST_BUILDING_PATTERNS = {
   optometry: /optometry/i,
   gisb: /international studies|hamilton lugar/i,
   eigenmann: /eigenmann/i,
+  vonlee: /von lee/i,
+  forest: /forest/i,
+  luddy: /^luddy hall$/i,
 };
 
 /** A match further than this from the station is treated as a different building. */

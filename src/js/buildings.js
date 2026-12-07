@@ -8,7 +8,7 @@
 import { OVERPASS_ENDPOINTS, hostBuildingCollection, overpassRequest } from './osm.js';
 
 const SNAPSHOT_URL = 'public/data/campus-buildings.geojson';
-const CACHE_KEY = 'skylink:host-buildings:v1';
+const CACHE_KEY = 'skylink:host-buildings:v2';
 const LIVE_TIMEOUT_MS = 20_000;
 
 /**

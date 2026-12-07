@@ -18,7 +18,7 @@ const SIMULATION_SPEEDUP = 8;
 const SIMULATION_FRAME_MS = 1000 / 30;
 
 /** Stations whose label would collide with a neighbour's on the default side. */
-const LABEL_SIDE = { gisb: 'below', imu: 'left' };
+const LABEL_SIDE = { gisb: 'below', imu: 'above', vonlee: 'left' };
 
 const CABIN_COLOR = { crimson: '#ff8a8a' };
 const HOST_BUILDING_COLOR = '#cfc8b8';
