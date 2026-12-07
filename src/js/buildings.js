@@ -8,7 +8,7 @@
 import { OVERPASS_ENDPOINTS, hostBuildingCollection, overpassRequest } from './osm.js';
 
 const SNAPSHOT_URL = 'public/data/campus-buildings.geojson';
-const CACHE_KEY = 'skylink:host-buildings:v2';
+const CACHE_KEY = 'skylink:host-buildings:v3';
 const LIVE_TIMEOUT_MS = 20_000;
 
 /**
@@ -38,7 +38,7 @@ async function loadLive(stations) {
   let lastError;
   for (const endpoint of OVERPASS_ENDPOINTS) {
     try {
-      const [url, options] = overpassRequest(endpoint);
+      const [url, options] = overpassRequest(endpoint, stations);
       const response = await fetch(url, {
         ...options,
         signal: AbortSignal.timeout(LIVE_TIMEOUT_MS),
